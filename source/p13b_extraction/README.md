@@ -11,7 +11,7 @@ title: "P-13b Spike: Extract Fields from Sample KÜB/KT Documents"
 - **Identity and composition fields are automatable.** After one tuning round, name, composition and strength, strength basis, form, route and both excipient lists were correct in **88–100%** of documents. The only real failures came from the scanned 2014 document.
 - **Contraindications and interactions can be cut out reliably, but not structured.** The KÜB 4.3 and 4.5 sections were captured with correct boundaries in 15/16 documents. Turning them into schema rows (ci_type, interactant, severity) cannot be done with rules. This is where most of the manual work is.
 - **Caveat:** the rules were tuned on these same 16 documents. The first, untuned version scored only 0–31% on composition, basis, form, known-effect excipients and interactions. Expect unseen documents to score between the two versions until a held-out test is run (see §6).
-- **Effort:** the machine time is negligible (about 1.2 s per born-digital KÜB, about 38 s per scanned one). The estimated human time is **about 3.5 min per product** for checking identity/composition fields and **about 22 min per product** including manual structuring of contraindications and interactions. For 6,000 products that is about **350 h** and about **2,250 h**.
+- **Effort:** the machine time is negligible (about 1.2 s per born-digital KÜB, about 38 s per scanned one). Measured human time is **about 3 min 20 s per product** for checking identity/composition fields and **about 6 min 20 s** when the 4.3/4.5 section texts are also checked. Manual structuring of contraindications and interactions is still an estimate and brings the total to **about 22 min per product**. For 6,000 products that is about **380 h** (identity/composition), about **680 h** (plus 4.3/4.5 check) and about **2,280 h** (everything by hand).
 - **Recommendation for Sprint 5:** keep a **Python** pipeline in the data repository. Auto-extract identity/composition/excipients for all products, but structure 4.3/4.5 only for a **priority subset**, deduplicated by identical text. Run a separate short spike on LLM-assisted drafting of 4.3/4.5 rows with human approval.
 
 ## 1. Sample set
@@ -101,22 +101,25 @@ KÜB 6.1 and the KT excipient line agreed for 14/16 products. The other two diff
 
 **Measured (machine):** about 1.2 s per born-digital KÜB (max 2.0 s), about 38 s for the 15-page scanned KÜB, 92 s in total for all 32 PDFs, most of it OCR of the old scanned PEDİFEN KÜB and KT. Downloading takes 5 s per file at the polite rate.
 
-**Estimated (human):** this was not timed on team members. The estimates are based on what each step involves in these documents, and should be replaced by measured times (see §6).
+**Measured (human):** steps A and A2 were timed with a stopwatch on sample records. All identity/composition fields were correct, and the extracted 4.3/4.5 texts matched the documents. Steps B and C (structuring into schema rows) were not timed, so they remain estimates based on what each step involves in these documents.
 
 | Step | Per product | Basis |
 |---|---|---|
-| A. Check identity/composition/excipients against source excerpts | 3 min (8 min if scanned) | 7 short fields, values shown next to source text |
+| A. Check identity/composition/excipients against source excerpts | **3 min 20 s** (about 8 min if scanned) | Measured (born-digital); scanned is an estimate |
+| A2. Check that the extracted 4.3/4.5 texts match the document | **about 3 min** | Measured |
 | B. Structure contraindications into rows | about 6 min | about 1 min × 5.9 items on average (range 1–21) |
 | C. Structure interactions into rows | about 13 min | about 2.5 min per 1,000 characters × 5,400 characters on average |
-| **Total if everything is done by hand** | **about 22 min** | |
+| **A + A2 (measured)** | **6 min 20 s** | |
+| **Total if everything is done by hand (A + B + C)** | **about 22 min** | B and C include reading 4.3/4.5, so A2 is not added |
 
 | Scenario for 6,000 products (assume 10% scanned) | Effort |
 |---|---|
 | Machine extraction (all) | about 8 h compute + about 17 h download (12,000 files at 5 s) |
-| A only, every product | **about 350 h** |
-| A + B + C, every product | **about 2,250 h** |
-| A + B + C with identical-text dedupe (−19% on B+C, as in the sample) | about 1,900 h |
-| A for all + B + C for a priority list of 500 products | about 350 h + about 160 h ≈ **510 h** |
+| A only, every product | **about 380 h** |
+| A + A2, every product | **about 680 h** |
+| A + B + C, every product | **about 2,280 h** |
+| A + B + C with identical-text dedupe (−19% on B+C, as in the sample) | about 1,920 h |
+| A for all + B + C for a priority list of 500 products | about 380 h + about 160 h ≈ **540 h** |
 
 At about 40 team-hours per week on data work, full structuring of 6,000 products is not feasible in the project timeline. The priority-list scenario is.
 
@@ -127,7 +130,7 @@ At about 40 team-hours per week on data work, full structuring of 6,000 products
 3. **Scope:** do step A for all products in scope. Do steps B and C only for a **priority list** (most-prescribed active ingredients). Deduplicate by identical 4.3/4.5 text before anyone structures it.
 4. **Two short tasks before committing the Sprint 5 plan:**
    - **Held-out test:** run the v2 extractor on 20 new KÜBs not used for tuning, to get unbiased success rates.
-   - **Timing:** have 2 team members each check and structure 5 records with a stopwatch, and replace the estimates in §5.
+   - **Timing:** steps A and A2 are now measured (§5). Still to do: time steps B and C (structuring 4.3/4.5 into rows) on a few records, and replace the remaining estimates in §5.
 5. **Separate spike to consider:** LLM-assisted drafting of contraindication/interaction rows. Each row would cite its source excerpt and be approved by a person. If it brings B+C below about 8 min per product, the priority list can grow. This was not tested here.
 6. **Scanned documents:** detect them automatically (already implemented), send them to a manual queue, and check whether TİTCK has a newer born-digital version first.
 
