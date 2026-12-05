@@ -1,0 +1,270 @@
+"""Import the curated SCRUM-119 JSON records into the Flyway V2 schema."""
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
+
+from validate import validate_record
+
+
+UNITS = {
+    "g": ("g", "MASS", "1000"),
+    "mg": ("mg", "MASS", "1"),
+    "mcg": ("mcg", "MASS", "0.001"),
+    "µg": ("mcg", "MASS", "0.001"),
+    "μg": ("mcg", "MASS", "0.001"),
+    "ml": ("mL", "VOLUME", "1"),
+    "l": ("L", "VOLUME", "1000"),
+    "iu": ("IU", "IU", "1"),
+    "h": ("h", "TIME", "1"),
+    "hour": ("h", "TIME", "1"),
+    "tablet": ("tablet", "COUNT", "1"),
+    "capsule": ("capsule", "COUNT", "1"),
+    "dose": ("dose", "COUNT", "1"),
+    "puff": ("puff", "COUNT", "1"),
+}
+
+DENOMINATOR_DIMENSIONS = {
+    "PER_UNIT_DOSE": "COUNT",
+    "PER_VOLUME": "VOLUME",
+    "PER_MASS": "MASS",
+    "PER_TIME": "TIME",
+    "PER_ACTUATION": "COUNT",
+}
+
+# The primary key serializes concurrent attempts to claim the same sample.
+CREATE_IMPORT_TABLE = """
+CREATE TABLE IF NOT EXISTS sample_medication_import (
+    dataset_version_id BIGINT NOT NULL,
+    sample_id VARCHAR(100) NOT NULL,
+    payload_sha256 CHAR(64) NOT NULL,
+    medication_id BIGINT NULL,
+    PRIMARY KEY (dataset_version_id, sample_id),
+    UNIQUE KEY uq_sample_import_medication (medication_id),
+    FOREIGN KEY (dataset_version_id) REFERENCES dataset_version (dataset_version_id),
+    FOREIGN KEY (medication_id) REFERENCES medication_product (medication_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci
+"""
+
+
+def unit(value):
+    entry = UNITS.get(value.strip().lower())
+    if entry is None:
+        raise ValueError(f"unsupported unit {value!r}")
+    code, dimension, factor = entry
+    return code, dimension, Decimal(factor)
+
+
+def prepare_ingredient(ingredient):
+    numerator = unit(ingredient["strength_unit"])
+    denominator = unit(ingredient["per_unit"]) if ingredient.get("per_unit") else None
+    value = Decimal(ingredient["strength_value"])
+    per_value = Decimal(ingredient["per_value"]) if denominator else None
+    if denominator and denominator[1] != DENOMINATOR_DIMENSIONS[ingredient["concentration_basis"]]:
+        raise ValueError("denominator unit dimension does not match concentration_basis")
+    for number in (value, per_value):
+        if number is not None and (number >= 10**8 or number != round(number, 6)):
+            raise ValueError("strength or denominator exceeds DECIMAL(14,6) precision")
+    normalized = value * numerator[2]
+    if denominator:
+        normalized /= per_value * denominator[2]
+    normalized = normalized.quantize(Decimal("0.000000001"), rounding=ROUND_HALF_UP)
+    if not 0 < normalized < 10**11:
+        raise ValueError("normalized strength is out of DECIMAL(20,9) range")
+    return numerator, denominator, normalized
+
+
+def load_record(path):
+    raw = path.read_bytes()
+    record = json.loads(raw.decode("utf-8-sig"), parse_float=Decimal)
+    sources = record.get("sources") if isinstance(record, dict) else None
+    if isinstance(sources, dict):
+        for source in sources.values():
+            if isinstance(source, dict) and isinstance(source.get("last_review_date"), str):
+                parts = source["last_review_date"].split("-")
+                if len(parts) == 3 and len(parts[0]) == 4:
+                    source["last_review_date"] = "-".join([parts[0], *(part.zfill(2) for part in parts[1:])])
+    errors = list(validate_record(record))
+    if errors:
+        raise ValueError("\n".join(errors))
+    if len(record["sample_id"]) > 100:
+        raise ValueError("sample_id exceeds 100 characters")
+    for index, ingredient in enumerate(record["active_ingredients"]):
+        try:
+            prepare_ingredient(ingredient)
+            if ingredient.get("strength_basis_ingredient") is not None:
+                name = ingredient["strength_basis_ingredient"]
+                if not isinstance(name, str) or not name.strip() or len(name) > 255:
+                    raise ValueError("invalid strength_basis_ingredient")
+        except (ValueError, ArithmeticError) as error:
+            raise ValueError(f"active_ingredients[{index}]: {error}") from error
+    return record, hashlib.sha256(raw).hexdigest()
+
+
+def insert(cursor, statement, params):
+    cursor.execute(statement, params)
+    return cursor.lastrowid
+
+
+def ingredient_id(cursor, name):
+    return insert(cursor, """
+        INSERT INTO active_ingredient (standard_name, name_tr) VALUES (%s, %s)
+        ON DUPLICATE KEY UPDATE ingredient_id = LAST_INSERT_ID(ingredient_id)
+        """, (name.strip().casefold(), name.strip()))
+
+
+def unit_id(cursor, entry):
+    cursor.execute("""
+        INSERT INTO unit (code, dimension, factor_to_base) VALUES (%s, %s, %s)
+        ON DUPLICATE KEY UPDATE unit_id = LAST_INSERT_ID(unit_id)
+        """, entry)
+    key = cursor.lastrowid
+    cursor.execute("SELECT dimension, factor_to_base FROM unit WHERE unit_id = %s", (key,))
+    if cursor.fetchone() != entry[1:]:
+        raise ValueError(f"unit {entry[0]!r} conflicts with its existing definition")
+    return key
+
+
+def import_record(cursor, record, digest, version):
+    version_id = insert(cursor, """
+        INSERT INTO dataset_version (version_label) VALUES (%s)
+        ON DUPLICATE KEY UPDATE dataset_version_id = LAST_INSERT_ID(dataset_version_id)
+        """, (version,))
+    key = (version_id, record["sample_id"])
+    cursor.execute("""
+        INSERT INTO sample_medication_import (dataset_version_id, sample_id, payload_sha256)
+        VALUES (%s, %s, %s) ON DUPLICATE KEY UPDATE sample_id = sample_id
+        """, (*key, digest))
+    cursor.execute("""
+        SELECT payload_sha256, medication_id FROM sample_medication_import
+        WHERE dataset_version_id = %s AND sample_id = %s FOR UPDATE
+        """, key)
+    previous_digest, medication_id = cursor.fetchone()
+    if previous_digest != digest:
+        raise ValueError("sample ID already imported with different file content in this dataset version")
+    if medication_id is not None:
+        return medication_id, "already imported"
+
+    form = record["pharmaceutical_form"].strip()
+    form_code = hashlib.sha256(form.casefold().encode("utf-8")).hexdigest()[:40]
+    form_id = insert(cursor, """
+        INSERT INTO pharmaceutical_form (code, name_tr) VALUES (%s, %s)
+        ON DUPLICATE KEY UPDATE form_id = LAST_INSERT_ID(form_id)
+        """, (form_code, form))
+    documents = {}
+    for source_key, document_type in (("KUB", "SMPC_KUB"), ("KT", "PIL_KT")):
+        document = record["sources"].get(source_key)
+        if document is None:
+            continue
+        documents[source_key] = insert(cursor, """
+            INSERT INTO source_document
+              (document_type, title, url, document_version_date, access_date, last_review_date, file_sha256)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """, (document_type, document["document_title"], document["url"], document["document_date"],
+                  document["accessed_on"], document["last_review_date"], document["sha256"]))
+    validation = record["validation"]
+    ingredients = record["active_ingredients"]
+    medication_id = insert(cursor, """
+        INSERT INTO medication_product
+          (product_name, form_id, is_combination, primary_source_id, name_status,
+           form_status, route_status, validation_status, last_review_date, dataset_version_id)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """, (record["product_name"], form_id, len(ingredients) > 1, documents["KUB"],
+              validation["name_status"], validation["form_status"], validation["route_status"],
+              validation["validation_status"], validation.get("last_review_date"), version_id))
+    cursor.executemany("INSERT INTO medication_source (medication_id, source_id) VALUES (%s, %s)",
+                       [(medication_id, source_id) for source_id in documents.values()])
+
+    references = validation["field_sources"]
+    route_section = next(section for section in references["routes"]
+                         if isinstance(section, str) and section.startswith("KÜB ") and len(section) <= 30)
+    for route in dict.fromkeys(value.strip().upper() for value in record["routes"]):
+        route_id = insert(cursor, """
+            INSERT INTO route_of_administration (code, name_tr) VALUES (%s, %s)
+            ON DUPLICATE KEY UPDATE route_id = LAST_INSERT_ID(route_id)
+            """, (route, route))
+        cursor.execute("""
+            INSERT INTO medication_route (medication_id, route_id, source_id, source_section)
+            VALUES (%s, %s, %s, %s)
+            """, (medication_id, route_id, documents["KUB"], route_section))
+
+    ingredient_section = next(section for section in references["active_ingredients"]
+                              if isinstance(section, str) and section.startswith("KÜB ") and len(section) <= 30)
+    for ingredient in ingredients:
+        numerator, denominator, normalized = prepare_ingredient(ingredient)
+        basis = ingredient.get("strength_basis_ingredient")
+        cursor.execute("""
+            INSERT INTO medication_active_ingredient
+              (medication_id, ingredient_id, strength_value, strength_unit_id, per_value, per_unit_id,
+               concentration_basis, strength_basis_ingredient_id, strength_text_source,
+               normalized_strength, source_id, source_section, verification_status, dataset_version_id)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """, (medication_id, ingredient_id(cursor, ingredient["name"]), ingredient["strength_value"],
+                  unit_id(cursor, numerator), ingredient.get("per_value"),
+                  unit_id(cursor, denominator) if denominator else None, ingredient["concentration_basis"],
+                  ingredient_id(cursor, basis) if basis else None, ingredient["strength_text_source"],
+                  normalized, documents["KUB"], ingredient_section, ingredient["verification_status"], version_id))
+    cursor.execute("""
+        UPDATE sample_medication_import SET medication_id = %s
+        WHERE dataset_version_id = %s AND sample_id = %s
+        """, (medication_id, *key))
+    return medication_id, "imported"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("samples", nargs="+", type=Path)
+    parser.add_argument("--dataset-version", default="scrum-119")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    if not 1 <= len(args.dataset_version.strip()) <= 20:
+        parser.error("--dataset-version must be 1 to 20 characters")
+
+    records = []
+    failed = False
+    for path in args.samples:
+        try:
+            record, digest = load_record(path)
+            records.append((path, record, digest))
+            if args.dry_run:
+                print(f"{path.name}: ready for import")
+        except (OSError, ValueError) as error:
+            failed = True
+            print(f"{path.name}: {error}", file=sys.stderr)
+    if failed or args.dry_run:
+        return int(failed)
+    if not os.environ.get("DB_PASSWORD"):
+        parser.error("DB_PASSWORD must be set")
+
+    import mysql.connector
+
+    try:
+        with mysql.connector.connect(host="127.0.0.1", port=int(os.getenv("DB_PORT", "3307")),
+                                     user=os.getenv("DB_USERNAME", "pharmassist"),
+                                     password=os.environ["DB_PASSWORD"],
+                                     database=os.getenv("DB_NAME", "pharmassist"),
+                                     charset="utf8mb4") as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(CREATE_IMPORT_TABLE)
+                connection.commit()
+                for path, record, digest in records:
+                    try:
+                        medication_id, status = import_record(cursor, record, digest, args.dataset_version)
+                        connection.commit()
+                        print(f"{path.name}: {status} (medication_id={medication_id})")
+                    except (ValueError, mysql.connector.Error) as error:
+                        connection.rollback()
+                        failed = True
+                        print(f"{path.name}: {error}", file=sys.stderr)
+    except mysql.connector.Error as error:
+        print(f"MySQL: {error}", file=sys.stderr)
+        return 1
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
