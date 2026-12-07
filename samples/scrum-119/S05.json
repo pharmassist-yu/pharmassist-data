@@ -1,0 +1,117 @@
+{
+  "sample_id": "S05",
+  "product_name": "PAROL® 200 mg Supozituvar",
+  "active_ingredients": [
+    {
+      "name": "Parasetamol",
+      "strength_value": 200,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_UNIT_DOSE",
+      "per_value": 1,
+      "per_unit": "supozituvar",
+      "strength_text_source": "Parasetamol 200 mg",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "supozituvar",
+  "routes": [
+    "RECTAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/EkEk41311kubtemizkopya_05_06_2026.pdf",
+      "document_date": "2026-06-04",
+      "accessed_on": "2026-12-05",
+      "sha256": "fb48912672261414455678f4a59e3089f3ba2c11e2987b7c254cc5a62e16832f",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/EkEk61312kttemizkopya_05_06_2026.pdf",
+      "document_date": "2026-06-04",
+      "accessed_on": "2026-12-05",
+      "sha256": "6a83eeb7fb1e98fc106592923983a2c1237b68842ee9f0bc8c9ac636a4086dc8",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "routes": [
+        "KÜB 4.2 Uygulama şekli",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      },
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}

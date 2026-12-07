@@ -1,0 +1,116 @@
+{
+  "sample_id": "S19",
+  "product_name": "VOLTAREN EMULGEL FORTE %2,32 jel",
+  "active_ingredients": [
+    {
+      "name": "Diklofenak dietilamin",
+      "strength_value": 23.2,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_MASS",
+      "per_value": 1,
+      "per_unit": "g",
+      "strength_text_source": "Diklofenak dietilamin 23,2 mg (20 mg diklofenak sodyuma eşdeğer)",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Jel",
+  "routes": [
+    "TOPICAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/kb_0d772a07-7e4b-495f-944f-2723d1fb7a58.pdf",
+      "document_date": "2023-11-05",
+      "accessed_on": "2026-12-07",
+      "sha256": "5e511744f074249e46b3a0d545580f6afcc727a399e8d5183b0cf1a78ac65397",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/kt_460eb01f-43da-4260-ab2b-34d4a61efa8f.pdf",
+      "document_date": "2023-11-05",
+      "accessed_on": "2026-12-07",
+      "sha256": "033fb8ecc420aac8c2ed7f0b5c44c7d4afc82da92d7c39d8d93a8771f7d46798",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 3"
+      ],
+      "routes": [
+        "KÜB 4.2",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      },
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}
