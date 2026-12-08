@@ -40,7 +40,7 @@ The dataset version defaults to scrum-119. Use the same version for each rerun o
 the same submission. A different version creates a separate snapshot.
 
 The importer reads the curated JSON downstream of the existing PDF extraction
-pipeline. It retains the supplied verification statuses and KÜB/KT references.
+pipeline. The importer retains KUB/KT source references. Newly imported medication records default to DRAFT, and their fields default to UNVERIFIED.
 Blank document review dates fail validation. A single-digit month or day in a
 document review date is padded before validation. Strength conversion uses a fixed
 list of supported units. Unknown units are reported for correction. Clinical text

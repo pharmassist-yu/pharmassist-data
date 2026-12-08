@@ -172,12 +172,9 @@ def import_record(cursor, record, digest, version):
     ingredients = record["active_ingredients"]
     medication_id = insert(cursor, """
         INSERT INTO medication_product
-          (product_name, form_id, is_combination, primary_source_id, name_status,
-           form_status, route_status, validation_status, last_review_date, dataset_version_id)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-        """, (record["product_name"], form_id, len(ingredients) > 1, documents["KUB"],
-              validation["name_status"], validation["form_status"], validation["route_status"],
-              validation["validation_status"], validation.get("last_review_date"), version_id))
+          (product_name, form_id, is_combination, primary_source_id, dataset_version_id)
+        VALUES (%s, %s, %s, %s, %s)
+        """, (record["product_name"], form_id, len(ingredients) > 1, documents["KUB"], version_id))
     cursor.executemany("INSERT INTO medication_source (medication_id, source_id) VALUES (%s, %s)",
                        [(medication_id, source_id) for source_id in documents.values()])
 
@@ -203,13 +200,13 @@ def import_record(cursor, record, digest, version):
             INSERT INTO medication_active_ingredient
               (medication_id, ingredient_id, strength_value, strength_unit_id, per_value, per_unit_id,
                concentration_basis, strength_basis_ingredient_id, strength_text_source,
-               normalized_strength, source_id, source_section, verification_status, dataset_version_id)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+               normalized_strength, source_id, source_section, dataset_version_id)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (medication_id, ingredient_id(cursor, ingredient["name"]), ingredient["strength_value"],
                   unit_id(cursor, numerator), ingredient.get("per_value"),
                   unit_id(cursor, denominator) if denominator else None, ingredient["concentration_basis"],
                   ingredient_id(cursor, basis) if basis else None, ingredient["strength_text_source"],
-                  normalized, documents["KUB"], ingredient_section, ingredient["verification_status"], version_id))
+                  normalized, documents["KUB"], ingredient_section, version_id))
     cursor.execute("""
         UPDATE sample_medication_import SET medication_id = %s
         WHERE dataset_version_id = %s AND sample_id = %s
