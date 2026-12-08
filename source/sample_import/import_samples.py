@@ -24,6 +24,8 @@ UNITS = {
     "hour": ("h", "TIME", "1"),
     "tablet": ("tablet", "COUNT", "1"),
     "capsule": ("capsule", "COUNT", "1"),
+    "kapsül": ("capsule", "COUNT", "1"),
+    "supozituvar": ("suppository", "COUNT", "1"),
     "dose": ("dose", "COUNT", "1"),
     "puff": ("puff", "COUNT", "1"),
 }
