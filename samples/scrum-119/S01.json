@@ -1,0 +1,112 @@
+{
+  "sample_id": "S01",
+  "product_name": "PAROL 500 mg tablet",
+  "active_ingredients": [
+    {
+      "name": "parasetamol",
+      "strength_value": 500,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_UNIT_DOSE",
+      "per_value": 1,
+      "per_unit": "tablet",
+      "strength_text_source": "500 mg parasetamol",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Tablet",
+  "routes": [
+    "ORAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf",
+      "document_date": "2020-02-11",
+      "accessed_on": "2026-12-04",
+      "sha256": "11bd44b901095994bec73f28f103a4bbe8318d9002dc406ed4a663826b8d0576",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-04",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf",
+      "document_date": "2020-02-11",
+      "accessed_on": "2026-12-04",
+      "sha256": "10cc700be3d980b513b5be570c1266b4dc0513e9e30a8ff3f20d4a460e0183d4",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-04",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-04",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 3"
+      ],
+      "routes": [
+        "KÜB 4.2",
+        "KT giriş"
+      ],
+      "pregnancy": [
+        "KÜB 4.6 Gebelik dönemi"
+      ],
+      "breastfeeding": [
+        "KÜB 4.6 Laktasyon dönemi"
+      ]
+    },
+    "missing_fields": [
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "EXTRACTED_UNVERIFIED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": "MANUAL_KUB_TRANSCRIPTION",
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": "MANUAL_KUB_TRANSCRIPTION",
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": {
+    "source_section": "KÜB 4.6 Gebelik dönemi",
+    "source_text": "Parasetamolün gebelikte kullanım güvenliliği belirlenmemiştir. Parasetamol plasentayı geçer ve fötal dolaşımda maternal dolaşımdakine benzer düzeylere ulaşır. Bununla beraber, parasetamol terapötik dozlarının kısa süreli olarak anne tarafından alınmasının insanda teratojenik etkilerle ilişkili olmadığına dair epidemiyolojik kanıtlar vardır. Parasetamol için, gebeliklerde maruz kalmaya ilişkin yeterli klinik veri mevcut değildir. Hayvanlar üzerinde yapılan çalışmalar, gebelik / embriyonal / fötal gelişim / doğum ya da doğum sonrası gelişim ile ilgili olarak doğrudan ya da dolaylı zararlı etkiler olduğunu göstermemektedir."
+  },
+  "breastfeeding": {
+    "source_section": "KÜB 4.6 Laktasyon dönemi",
+    "source_text": "Emziren annelerdeki bir farmakokinetik çalışmada 650 mg’lık dozun %1’inden azı anne sütünde saptanmıştır. Benzer sonuçlar diğer çalışmalarda da bulunmuştur. Bu nedenle emziren anne tarafından terapötik dozların alınması bebek üzerinde bir risk oluşturmaz."
+  },
+  "interactions": null,
+  "contraindications": null
+}

@@ -1,0 +1,116 @@
+{
+  "sample_id": "S17",
+  "product_name": "LANSOR 30 mg mikropellet kapsül",
+  "active_ingredients": [
+    {
+      "name": "Lansoprazol",
+      "strength_value": 30,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_UNIT_DOSE",
+      "per_value": 1,
+      "per_unit": "kapsül",
+      "strength_text_source": "Lansoprazol 30.00 mg",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Mikropellet kapsül",
+  "routes": [
+    "ORAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/TTCKOnaylKBLANSOR30MG_4f756b96-3fd9-4639-90ac-b26107ba89c8.pdf",
+      "document_date": "2022-01-24",
+      "accessed_on": "2026-12-07",
+      "sha256": "8704ba0fd864dbec010b77faef5a732a14f663398cff7fc5797bab492e0fa386",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/TTCKOnaylKTLANSOR30MG_47faa2fd-0ca4-412a-a561-654be268a213.pdf",
+      "document_date": "2022-01-24",
+      "accessed_on": "2026-12-07",
+      "sha256": "2bde2f3c9f8d9223d011ebb0dbab1a70120b23fd575507c093db3bf997d9d552",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 3"
+      ],
+      "routes": [
+        "KÜB 4.2",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      },
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}

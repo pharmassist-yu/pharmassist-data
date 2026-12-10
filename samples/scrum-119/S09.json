@@ -1,0 +1,126 @@
+{
+  "sample_id": "S09",
+  "product_name": "AUGMENTİN-BID 400 mg+57 mg/5 ml fort oral süspansiyon hazırlamak için kuru toz",
+  "active_ingredients": [
+    {
+      "name": "Amoksisilin",
+      "strength_value": 400,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_VOLUME",
+      "per_value": 5,
+      "per_unit": "mL",
+      "strength_text_source": "Amoksisilin (459,17 mg amoksisilin trihidrat olarak) ................................ 400 mg",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "name": "Klavulanik asit",
+      "strength_value": 57,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_VOLUME",
+      "per_value": 5,
+      "per_unit": "mL",
+      "strength_text_source": "*Klavulanik asit (67,90 mg potasyum klavulanat olarak). ........................... 57 mg",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Süspansiyon hazırlamak için kuru toz",
+  "routes": [
+    "ORAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/uygunkbaugmentin400_68d20754-b6e8-4de2-acdc-0f5ba9c6da6c.pdf",
+      "document_date": "2023-09-27",
+      "accessed_on": "2026-12-05",
+      "sha256": "71159a51d2392b42bda12d4bd4e68f3e40f8ba881172f820470abc672b6564dd",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/uygunktaugmentin400_0118cfe3-994f-4e7b-909f-879de6196db8.pdf",
+      "document_date": "2023-09-27",
+      "accessed_on": "2026-12-05",
+      "sha256": "650510a2eff57c477eecf5b612839b92df7b09f9aa30638901ce73654ad4d65d",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 3"
+      ],
+      "routes": [
+        "KÜB 4.2 Uygulama şekli",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      },
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}
