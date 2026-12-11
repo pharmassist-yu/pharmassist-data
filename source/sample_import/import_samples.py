@@ -221,17 +221,35 @@ COVERAGE_FIELDS = {
 }
 
 
+IMPORTABLE_COVERAGE = ("NOT_EXTRACTED", "EXTRACTED_UNVERIFIED")
+
+
 def coverage_rows(record):
     validation = record["validation"]
-    coverage = validation.get("clinical_section_coverage", {})
+    if "clinical_section_coverage" not in validation:
+        raise ValueError("validation.clinical_section_coverage is missing; expected "
+                         + ", ".join(sorted(COVERAGE_FIELDS)))
+    coverage = validation["clinical_section_coverage"]
     if not isinstance(coverage, dict):
-        raise ValueError("clinical_section_coverage must be an object")
+        raise ValueError("validation.clinical_section_coverage must be an object")
+    missing_sections = sorted(set(COVERAGE_FIELDS) - set(coverage))
+    if missing_sections:
+        raise ValueError("validation.clinical_section_coverage is missing "
+                         + ", ".join(missing_sections))
+    unknown_sections = sorted(set(coverage) - set(COVERAGE_FIELDS), key=str)
+    if unknown_sections:
+        raise ValueError("validation.clinical_section_coverage has unsupported sections "
+                         + ", ".join(map(str, unknown_sections)))
     references = validation["field_sources"]
     missing = {entry["field"]: entry["source_sections"]
                for entry in validation.get("missing_fields", [])}
-    for section, status in coverage.items():
-        if section not in COVERAGE_FIELDS or status not in ("NOT_EXTRACTED", "EXTRACTED_UNVERIFIED"):
-            raise ValueError(f"{section}: unsupported coverage or documented review required")
+    for section in sorted(COVERAGE_FIELDS):
+        status = coverage[section]
+        if status in ("EXTRACTED_VERIFIED", "NONE_DOCUMENTED"):
+            raise ValueError(f"{section}: {status} requires a documented review and cannot be imported")
+        if status not in IMPORTABLE_COVERAGE:
+            raise ValueError(f"{section}: coverage status must be one of {', '.join(IMPORTABLE_COVERAGE)}"
+                             f" (got {status!r})")
         fields = COVERAGE_FIELDS[section]
         source_sections = {
             reference.split(maxsplit=2)[1]
@@ -291,7 +309,8 @@ def main():
                 list(coverage_rows(record))
             records.append((path, record, digest))
             if args.dry_run:
-                print(f"{path.name}: ready for import")
+                mode = "coverage backfill" if args.backfill_coverage else "import"
+                print(f"{path.name}: ready for {mode}")
         except (OSError, ValueError) as error:
             failed = True
             print(f"{path.name}: {error}", file=sys.stderr)

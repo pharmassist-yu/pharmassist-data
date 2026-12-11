@@ -16,8 +16,12 @@ source document and its review. The primary source is the KÜB document.
 
 ## Import into local MySQL
 
-Start the PharmAssist backend once with the SCRUM-109 migration applied to the
-local MySQL instance. Run these commands from the data repository in PowerShell.
+Start the PharmAssist backend once against the local MySQL instance so that Flyway
+applies the backend migrations. The import needs V2 (core medication schema,
+SCRUM-109) and V2.1 (`sample_medication_import` tracking table). The coverage
+backfill also needs V3 (`medication_section_coverage`, SCRUM-111). The importer
+does not create tables. It stops with a message naming the migrations when a
+table is missing. Run these commands from the data repository in PowerShell.
 
 ```powershell
 python -m pip install -r source/sample_import/requirements.txt
@@ -32,8 +36,7 @@ Use the password for the application database user. The importer connects to
 127.0.0.1 and defaults to port 3307, database pharmassist and user pharmassist.
 Override those values with DB_PORT, DB_NAME and DB_USERNAME when required.
 
-The first write creates a sample import tracking table. The database account
-needs CREATE permission for that step. Each sample is written in one transaction.
+Each sample is written in one transaction.
 A second import of the unchanged file reports the existing medication ID. A changed
 file with the same sample ID in the same dataset version is reported as a conflict.
 The dataset version defaults to scrum-119. Use the same version for each rerun of
@@ -44,7 +47,53 @@ pipeline. The importer retains KUB/KT source references. Newly imported medicati
 Blank document review dates fail validation. A single-digit month or day in a
 document review date is padded before validation. Strength conversion uses a fixed
 list of supported units. Unknown units are reported for correction. Clinical text
-and section coverage are outside the V2 import.
+is outside the import. Section coverage is written by a separate backfill step.
+
+## Backfill clinical section coverage
+
+The coverage backfill writes the `validation.clinical_section_coverage` entries of
+each sample to `medication_section_coverage` (Flyway V3). Run the steps in this order:
+
+1. Apply Flyway V2, V2.1 and V3 by starting the backend.
+2. Import the samples as described above.
+3. Run the backfill with the same JSON files and the same dataset version.
+
+```powershell
+python source/sample_import/import_samples.py --dry-run --backfill-coverage "C:\path\to\S01.json"
+$env:DB_PASSWORD = Read-Host "Local MySQL password" -MaskInput
+python source/sample_import/import_samples.py --backfill-coverage "C:\path\to\S01.json"
+Remove-Item Env:DB_PASSWORD
+```
+
+Pass `--dataset-version` again if the import used a version other than scrum-119.
+The backfill only adds coverage to products that were already imported. A sample
+that was not imported, or whose JSON changed since its import, is reported as an
+error and nothing is written for it.
+
+Each sample must contain exactly these three entries:
+
+| Section | Fields used to find the KÜB section |
+| --- | --- |
+| `PREGNANCY_LACTATION` | `pregnancy`, `breastfeeding` |
+| `INTERACTIONS` | `interactions` |
+| `CONTRAINDICATIONS` | `contraindications` |
+
+The allowed statuses are `NOT_EXTRACTED` and `EXTRACTED_UNVERIFIED`.
+`EXTRACTED_VERIFIED` and `NONE_DOCUMENTED` need a documented review, so the
+backfill rejects them. Each section must map to one KÜB section through
+`validation.field_sources` or `validation.missing_fields`. The rows link to the
+product's primary KÜB source.
+
+All files are checked before the database is opened. A missing
+`clinical_section_coverage` object, a missing or unknown section, an unsupported
+status or an unidentifiable KÜB section stops the run with a message naming the
+file and the section. No coverage is written in that case.
+
+Coverage rows that already exist are left unchanged. The backfill does not
+overwrite a status that was changed in the database after an earlier run, for
+example after a documented review. Rerunning the backfill is safe. It adds only
+the sections that are still missing. To replace an existing row, update or
+delete it in the database first.
 
 ## Read back the result
 
