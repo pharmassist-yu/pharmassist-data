@@ -1,1 +1,3 @@
 samples/pdf/
+__pycache__/
+*.pyc
