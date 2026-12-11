@@ -38,21 +38,6 @@ DENOMINATOR_DIMENSIONS = {
     "PER_ACTUATION": "COUNT",
 }
 
-# The primary key serializes concurrent attempts to claim the same sample.
-CREATE_IMPORT_TABLE = """
-CREATE TABLE IF NOT EXISTS sample_medication_import (
-    dataset_version_id BIGINT NOT NULL,
-    sample_id VARCHAR(100) NOT NULL,
-    payload_sha256 CHAR(64) NOT NULL,
-    medication_id BIGINT NULL,
-    PRIMARY KEY (dataset_version_id, sample_id),
-    UNIQUE KEY uq_sample_import_medication (medication_id),
-    FOREIGN KEY (dataset_version_id) REFERENCES dataset_version (dataset_version_id),
-    FOREIGN KEY (medication_id) REFERENCES medication_product (medication_id)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci
-"""
-
-
 def unit(value):
     entry = UNITS.get(value.strip().lower())
     if entry is None:
@@ -251,7 +236,8 @@ def main():
                                      database=os.getenv("DB_NAME", "pharmassist"),
                                      charset="utf8mb4") as connection:
             with connection.cursor() as cursor:
-                cursor.execute(CREATE_IMPORT_TABLE)
+                cursor.execute("SELECT 1 FROM sample_medication_import LIMIT 0")
+                cursor.fetchall()
                 connection.commit()
                 for path, record, digest in records:
                     try:
@@ -263,7 +249,10 @@ def main():
                         failed = True
                         print(f"{path.name}: {error}", file=sys.stderr)
     except mysql.connector.Error as error:
-        print(f"MySQL: {error}", file=sys.stderr)
+        if error.errno == 1146:
+            print("MySQL table missing. Apply backend Flyway V2 and V2.1 first.", file=sys.stderr)
+        else:
+            print(f"MySQL: {error}", file=sys.stderr)
         return 1
     return int(failed)
 
