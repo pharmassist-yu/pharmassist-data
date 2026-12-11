@@ -1,7 +1,6 @@
 """Check a curated sample JSON file before writing to MySQL."""
 
 import argparse
-import json
 import re
 import sys
 from datetime import date
@@ -15,6 +14,13 @@ CONCENTRATION_BASES = {
 }
 VERIFICATION_STATUSES = {"VERIFIED", "UNVERIFIED", "AMBIGUOUS"}
 PRODUCT_STATUSES = {"DRAFT", "IN_REVIEW", "VERIFIED", "REJECTED", "WITHDRAWN"}
+
+
+# Keep these codes aligned with the route rules in p13b_extraction/kub_extract.py.
+SUPPORTED_ROUTES = frozenset({
+    "INTRAVENOUS", "INTRAMUSCULAR", "RECTAL", "ORAL", "SUBCUTANEOUS",
+    "TOPICAL", "OPHTHALMIC", "INHALATION", "NASAL",
+})
 
 
 def is_text(value, limit=None):
@@ -119,8 +125,12 @@ def validate_record(record):
                 names.add(key)
 
     routes = record.get("routes")
-    if not isinstance(routes, list) or not routes or not all(is_text(route, 50) for route in routes):
-        yield "routes: expected at least one valid route code"
+    if not isinstance(routes, list) or not routes:
+        yield "routes: expected at least one administration route code"
+    else:
+        for index, route in enumerate(routes):
+            if not is_text(route, 50) or route.strip().upper() not in SUPPORTED_ROUTES:
+                yield f"routes[{index}]: unsupported administration route {route!r}"
 
     sources = record.get("sources")
     if not isinstance(sources, dict) or "KUB" not in sources:
@@ -154,6 +164,8 @@ def validate_record(record):
 
 
 def main():
+    from import_samples import load_record
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("samples", nargs="+", type=Path, help="One JSON file per medication")
     args = parser.parse_args()
@@ -161,8 +173,8 @@ def main():
     invalid = 0
     for path in args.samples:
         try:
-            record = json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal)
-            errors = list(validate_record(record))
+            load_record(path)
+            errors = []
         except (OSError, UnicodeError, ValueError) as error:
             errors = [str(error)]
 

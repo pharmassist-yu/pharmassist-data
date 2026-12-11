@@ -38,21 +38,6 @@ DENOMINATOR_DIMENSIONS = {
     "PER_ACTUATION": "COUNT",
 }
 
-# The primary key serializes concurrent attempts to claim the same sample.
-CREATE_IMPORT_TABLE = """
-CREATE TABLE IF NOT EXISTS sample_medication_import (
-    dataset_version_id BIGINT NOT NULL,
-    sample_id VARCHAR(100) NOT NULL,
-    payload_sha256 CHAR(64) NOT NULL,
-    medication_id BIGINT NULL,
-    PRIMARY KEY (dataset_version_id, sample_id),
-    UNIQUE KEY uq_sample_import_medication (medication_id),
-    FOREIGN KEY (dataset_version_id) REFERENCES dataset_version (dataset_version_id),
-    FOREIGN KEY (medication_id) REFERENCES medication_product (medication_id)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci
-"""
-
-
 def unit(value):
     entry = UNITS.get(value.strip().lower())
     if entry is None:

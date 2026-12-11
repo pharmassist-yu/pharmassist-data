@@ -8,7 +8,10 @@ the sample shared by the dataset owner.
 python source/sample_import/validate.py path/to/S01.json path/to/S02.json
 ```
 
-The command checks required fields and reports problems by file and field.
+This command and the importer dry-run run the same checks and report problems by
+file and field. Supported administration routes are ORAL, RECTAL, INTRAVENOUS,
+INTRAMUSCULAR, SUBCUTANEOUS, TOPICAL, OPHTHALMIC, INHALATION, and NASAL.
+Route codes are matched case-insensitively after trimming whitespace.
 The proposed source format extends each `sources.KUB` or `sources.KT` URL into an
 object with `url`, `document_title`, `document_date`, `accessed_on`,
 `last_review_date` and `sha256`. Dates and digests must come from the relevant
@@ -36,7 +39,8 @@ Use the password for the application database user. The importer connects to
 127.0.0.1 and defaults to port 3307, database pharmassist and user pharmassist.
 Override those values with DB_PORT, DB_NAME and DB_USERNAME when required.
 
-Each sample is written in one transaction.
+Flyway V2.1 creates the sample import tracking table. Each sample is written
+in one transaction.
 A second import of the unchanged file reports the existing medication ID. A changed
 file with the same sample ID in the same dataset version is reported as a conflict.
 The dataset version defaults to scrum-119. Use the same version for each rerun of
