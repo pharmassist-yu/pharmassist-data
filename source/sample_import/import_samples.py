@@ -157,12 +157,9 @@ def import_record(cursor, record, digest, version):
     ingredients = record["active_ingredients"]
     medication_id = insert(cursor, """
         INSERT INTO medication_product
-          (product_name, form_id, is_combination, primary_source_id, name_status,
-           form_status, route_status, validation_status, last_review_date, dataset_version_id)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-        """, (record["product_name"], form_id, len(ingredients) > 1, documents["KUB"],
-              validation["name_status"], validation["form_status"], validation["route_status"],
-              validation["validation_status"], validation.get("last_review_date"), version_id))
+          (product_name, form_id, is_combination, primary_source_id, dataset_version_id)
+        VALUES (%s, %s, %s, %s, %s)
+        """, (record["product_name"], form_id, len(ingredients) > 1, documents["KUB"], version_id))
     cursor.executemany("INSERT INTO medication_source (medication_id, source_id) VALUES (%s, %s)",
                        [(medication_id, source_id) for source_id in documents.values()])
 
@@ -188,13 +185,13 @@ def import_record(cursor, record, digest, version):
             INSERT INTO medication_active_ingredient
               (medication_id, ingredient_id, strength_value, strength_unit_id, per_value, per_unit_id,
                concentration_basis, strength_basis_ingredient_id, strength_text_source,
-               normalized_strength, source_id, source_section, verification_status, dataset_version_id)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+               normalized_strength, source_id, source_section, dataset_version_id)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (medication_id, ingredient_id(cursor, ingredient["name"]), ingredient["strength_value"],
                   unit_id(cursor, numerator), ingredient.get("per_value"),
                   unit_id(cursor, denominator) if denominator else None, ingredient["concentration_basis"],
                   ingredient_id(cursor, basis) if basis else None, ingredient["strength_text_source"],
-                  normalized, documents["KUB"], ingredient_section, ingredient["verification_status"], version_id))
+                  normalized, documents["KUB"], ingredient_section, version_id))
     cursor.execute("""
         UPDATE sample_medication_import SET medication_id = %s
         WHERE dataset_version_id = %s AND sample_id = %s
@@ -202,11 +199,88 @@ def import_record(cursor, record, digest, version):
     return medication_id, "imported"
 
 
+COVERAGE_FIELDS = {
+    "PREGNANCY_LACTATION": ("pregnancy", "breastfeeding"),
+    "INTERACTIONS": ("interactions",),
+    "CONTRAINDICATIONS": ("contraindications",),
+}
+
+
+IMPORTABLE_COVERAGE = ("NOT_EXTRACTED", "EXTRACTED_UNVERIFIED")
+
+
+def coverage_rows(record):
+    validation = record["validation"]
+    if "clinical_section_coverage" not in validation:
+        raise ValueError("validation.clinical_section_coverage is missing; expected "
+                         + ", ".join(sorted(COVERAGE_FIELDS)))
+    coverage = validation["clinical_section_coverage"]
+    if not isinstance(coverage, dict):
+        raise ValueError("validation.clinical_section_coverage must be an object")
+    missing_sections = sorted(set(COVERAGE_FIELDS) - set(coverage))
+    if missing_sections:
+        raise ValueError("validation.clinical_section_coverage is missing "
+                         + ", ".join(missing_sections))
+    unknown_sections = sorted(set(coverage) - set(COVERAGE_FIELDS), key=str)
+    if unknown_sections:
+        raise ValueError("validation.clinical_section_coverage has unsupported sections "
+                         + ", ".join(map(str, unknown_sections)))
+    references = validation["field_sources"]
+    missing = {entry["field"]: entry["source_sections"]
+               for entry in validation.get("missing_fields", [])}
+    for section in sorted(COVERAGE_FIELDS):
+        status = coverage[section]
+        if status in ("EXTRACTED_VERIFIED", "NONE_DOCUMENTED"):
+            raise ValueError(f"{section}: {status} requires a documented review and cannot be imported")
+        if status not in IMPORTABLE_COVERAGE:
+            raise ValueError(f"{section}: coverage status must be one of {', '.join(IMPORTABLE_COVERAGE)}"
+                             f" (got {status!r})")
+        fields = COVERAGE_FIELDS[section]
+        source_sections = {
+            reference.split(maxsplit=2)[1]
+            for field in fields
+            for reference in (*references.get(field, []), *missing.get(field, []))
+            if isinstance(reference, str) and reference.startswith("KÜB ") and len(reference.split()) >= 2
+        }
+        if len(source_sections) != 1:
+            raise ValueError(f"{section}: expected one identifiable KÜB section")
+        source_section = "KÜB " + next(iter(source_sections))
+        if len(source_section) > 30:
+            raise ValueError(f"{section}: source section is too long")
+        yield section, status, source_section
+
+
+def backfill_coverage(cursor, record, digest, version):
+    rows = list(coverage_rows(record))
+    cursor.execute("""
+        SELECT t.medication_id, t.payload_sha256, p.primary_source_id
+        FROM sample_medication_import t
+        JOIN dataset_version v ON v.dataset_version_id = t.dataset_version_id
+        JOIN medication_product p ON p.medication_id = t.medication_id
+        WHERE v.version_label = %s AND t.sample_id = %s
+        FOR UPDATE
+        """, (version, record["sample_id"]))
+    existing = cursor.fetchone()
+    if existing is None or existing[1] != digest:
+        raise ValueError("coverage requires the same JSON used to import this sample and dataset version")
+    medication_id, _, source_id = existing
+    for section, status, source_section in rows:
+        cursor.execute("""
+            INSERT INTO medication_section_coverage
+                (medication_id, section, coverage_status, source_id, source_section)
+            VALUES (%s, %s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE section = section
+            """, (medication_id, section, status, source_id, source_section))
+    return medication_id, f"coverage checked ({len(rows)} sections; existing rows preserved)"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("samples", nargs="+", type=Path)
     parser.add_argument("--dataset-version", default="scrum-119")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--backfill-coverage", action="store_true",
+                        help="Add missing coverage rows for previously imported samples (requires Flyway V3)")
     args = parser.parse_args()
     if not 1 <= len(args.dataset_version.strip()) <= 20:
         parser.error("--dataset-version must be 1 to 20 characters")
@@ -216,9 +290,12 @@ def main():
     for path in args.samples:
         try:
             record, digest = load_record(path)
+            if args.backfill_coverage:
+                list(coverage_rows(record))
             records.append((path, record, digest))
             if args.dry_run:
-                print(f"{path.name}: ready for import")
+                mode = "coverage backfill" if args.backfill_coverage else "import"
+                print(f"{path.name}: ready for {mode}")
         except (OSError, ValueError) as error:
             failed = True
             print(f"{path.name}: {error}", file=sys.stderr)
@@ -229,6 +306,8 @@ def main():
 
     import mysql.connector
 
+    write_record = backfill_coverage if args.backfill_coverage else import_record
+
     try:
         with mysql.connector.connect(host="127.0.0.1", port=int(os.getenv("DB_PORT", "3307")),
                                      user=os.getenv("DB_USERNAME", "pharmassist"),
@@ -238,10 +317,13 @@ def main():
             with connection.cursor() as cursor:
                 cursor.execute("SELECT 1 FROM sample_medication_import LIMIT 0")
                 cursor.fetchall()
+                if args.backfill_coverage:
+                    cursor.execute("SELECT 1 FROM medication_section_coverage LIMIT 0")
+                    cursor.fetchall()
                 connection.commit()
                 for path, record, digest in records:
                     try:
-                        medication_id, status = import_record(cursor, record, digest, args.dataset_version)
+                        medication_id, status = write_record(cursor, record, digest, args.dataset_version)
                         connection.commit()
                         print(f"{path.name}: {status} (medication_id={medication_id})")
                     except (ValueError, mysql.connector.Error) as error:
@@ -250,7 +332,7 @@ def main():
                         print(f"{path.name}: {error}", file=sys.stderr)
     except mysql.connector.Error as error:
         if error.errno == 1146:
-            print("MySQL table missing. Apply backend Flyway V2 and V2.1 first.", file=sys.stderr)
+            print("MySQL table missing. Apply backend Flyway V2 and V2.1, plus V3 for coverage.", file=sys.stderr)
         else:
             print(f"MySQL: {error}", file=sys.stderr)
         return 1
