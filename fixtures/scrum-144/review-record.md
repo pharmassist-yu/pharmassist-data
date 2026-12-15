@@ -108,9 +108,9 @@ https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4
 
 | Case ID | Reviewer | Review date | Decision | Notes |
 |---|---|---|---|---|
-| TC-01 | Pending | Pending | PENDING_REVIEW | Pending independent verification |
-| TC-02 | Pending | Pending | PENDING_REVIEW | Pending independent verification |
-| TC-03 | Pending | Pending | PENDING_REVIEW | Pending independent verification |
+| TC-01 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. Document approval date unverified. |
+| TC-02 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. D-01 remains open. |
+| TC-03 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. Document approval date unverified. |
 
 ### Decision Mapping
 
@@ -251,12 +251,16 @@ Implementation compliance will be assessed under SCRUM-145.
 
 ## 11. Final Review Approval
 
-- Independent reviewer: Pending
-- Reviewer is also the rule developer: Pending
-- Review completion date: Pending
+- Independent reviewer: Aycan Kurt
+- Reviewer is also the rule developer: No
+- Review date: 2026-12-15
 - Unresolved discrepancies: D-01 (OPEN)
 - Final fixture approval: PENDING_REVIEW
 
-The fixture pack must not be described as independently
-verified until the review has been completed and relevant
-discrepancies have been resolved.
+All three expected allergy assessment outcomes were independently checked against the original TİTCK KÜB documents and found correct within the defined scope.
+
+All three SHA-256 hashes matched the recorded dataset values.
+
+The recorded document approval dates could not be independently confirmed. This limitation has been documented in the PR review and linked to SCRUM-143 for follow-up.
+
+The PR has been approved within the Sprint 6 scope. Full fixture verification remains pending until the outstanding source metadata issues are resolved.

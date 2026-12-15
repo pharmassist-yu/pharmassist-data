@@ -97,8 +97,8 @@
       },
       "review": {
         "status": "PENDING_REVIEW",
-        "reviewer": null,
-        "review_date": null
+        "reviewer": "Aycan Kurt",
+        "review_date": "2026-12-15"
       }
     },
     {
@@ -183,8 +183,8 @@
       },
       "review": {
         "status": "PENDING_REVIEW",
-        "reviewer": null,
-        "review_date": null
+        "reviewer": "Aycan Kurt",
+        "review_date": "2026-12-15"
       }
     },
     {
@@ -260,8 +260,8 @@
       },
       "review": {
         "status": "PENDING_REVIEW",
-        "reviewer": null,
-        "review_date": null
+        "reviewer": "Aycan Kurt",
+        "review_date": "2026-12-15"
       }
     }
   ]
