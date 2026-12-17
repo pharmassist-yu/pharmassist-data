@@ -1,0 +1,942 @@
+[
+  {
+    "sample_id": "S01",
+    "product_name": "PAROL 500 mg tablet",
+    "pharmaceutical_form": "Tablet",
+    "ingredient_fixture": "S01.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf",
+        "recorded_document_date": "2020-02-11",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-04",
+        "recorded_sha256": "11bd44b901095994bec73f28f103a4bbe8318d9002dc406ed4a663826b8d0576",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf",
+        "recorded_document_date": "2020-02-11",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-04",
+        "recorded_sha256": "10cc700be3d980b513b5be570c1266b4dc0513e9e30a8ff3f20d4a460e0183d4",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S02",
+    "product_name": "PAROL 120 mg / 5 mL Oral S\u00fcspansiyon",
+    "pharmaceutical_form": "S\u00fcspansiyon",
+    "ingredient_fixture": "S02.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLSSP_16_07_2026.pdf",
+        "recorded_document_date": "2026-07-02",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "826196ac55f45a9f765a817e3b88e980d45faf296804b664989387256e58dbed",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLSSP_16_07_2026.pdf",
+        "recorded_document_date": "2026-07-02",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "284eda2e663be84dd378bbe3addcbc48daac6f2c687dc09a3398a916daa1d0a3",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S03",
+    "product_name": "PAROL PLUS 250 mg/150 mg/50 mg Tablet",
+    "pharmaceutical_form": "Tablet",
+    "ingredient_fixture": "S03.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLPLUSTB_000c47f6-e368-4446-95d6-340cf8fbdfe4.pdf",
+        "recorded_document_date": "2026-09-04",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "05f984d4d2b4c0047737e13e5f49adc38cb5269a32d32780b31f3bddf3b7553b",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLPLUSTB_18fbf98b-f02f-457d-814f-71f25acc5f4a.pdf",
+        "recorded_document_date": "2026-09-04",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "25c0c451a437dd4e91f5e922e4e6e4a30407ece6768a64b16da94eda72554664",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S04",
+    "product_name": "PAROL-K 500 mg/10 mg Tablet",
+    "pharmaceutical_form": "Tablet",
+    "ingredient_fixture": "S04.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/ek41311kubtemiz_15_04_2026.pdf",
+        "recorded_document_date": "2026-03-30",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "b68a05af91a10f5e1f6556c010074264fba5d5a4034ed41d542d4d6f4a83ffed",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/ek61312kttemiz_15_04_2026.pdf",
+        "recorded_document_date": "2026-03-30",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "bfe3a3db10657ea46de2297d990112f459b028edf3eea5fe8dd8933c563d7531",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S05",
+    "product_name": "PAROL\u00ae 200 mg Supozituvar",
+    "pharmaceutical_form": "supozituvar",
+    "ingredient_fixture": "S05.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/EkEk41311kubtemizkopya_05_06_2026.pdf",
+        "recorded_document_date": "2026-06-04",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "fb48912672261414455678f4a59e3089f3ba2c11e2987b7c254cc5a62e16832f",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/EkEk61312kttemizkopya_05_06_2026.pdf",
+        "recorded_document_date": "2026-06-04",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "6a83eeb7fb1e98fc106592923983a2c1237b68842ee9f0bc8c9ac636a4086dc8",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S07",
+    "product_name": "AUGMENT\u0130N 500 mg/125 mg film kapl\u0131 tablet",
+    "pharmaceutical_form": "Film Kapl\u0131 Tablet",
+    "ingredient_fixture": "S07.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN500_25_12_2024.pdf",
+        "recorded_document_date": "2024-12-24",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "e709f59cc80ee307d0a41f76e9055d8875aee6dc1a81c6e0225ffb885a72385a",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN500_25_12_2024.pdf",
+        "recorded_document_date": "2024-12-24",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "ee07e66c2635693208dac1e0e26d929e712163c55544faeb45be75605d923ae2",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S08",
+    "product_name": "AUGMENT\u0130N 875 mg/ 125 mg film kapl\u0131 tablet",
+    "pharmaceutical_form": "Film Kapl\u0131 Tablet",
+    "ingredient_fixture": "S08.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN875MG_25_12_2024.pdf",
+        "recorded_document_date": "2024-12-24",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "90e98f6cbb47c677e1801cfb568e5bde5f786f684f0b95cdf3ba0a367f18e541",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN825_25_12_2024.pdf",
+        "recorded_document_date": "2024-12-24",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "574cbef3dc6508ea8e13e14d699edc715fdeb25e6ac4f5cd75e259d796cd5108",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S09",
+    "product_name": "AUGMENT\u0130N-BID 400 mg+57 mg/5 ml fort oral s\u00fcspansiyon haz\u0131rlamak i\u00e7in kuru toz",
+    "pharmaceutical_form": "S\u00fcspansiyon haz\u0131rlamak i\u00e7in kuru toz",
+    "ingredient_fixture": "S09.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/uygunkbaugmentin400_68d20754-b6e8-4de2-acdc-0f5ba9c6da6c.pdf",
+        "recorded_document_date": "2023-09-27",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "71159a51d2392b42bda12d4bd4e68f3e40f8ba881172f820470abc672b6564dd",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/uygunktaugmentin400_0118cfe3-994f-4e7b-909f-879de6196db8.pdf",
+        "recorded_document_date": "2023-09-27",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-05",
+        "recorded_sha256": "650510a2eff57c477eecf5b612839b92df7b09f9aa30638901ce73654ad4d65d",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S10",
+    "product_name": "PED\u0130FEN\u00ae 100 mg /5 ml pediatrik \u015furup",
+    "pharmaceutical_form": "S\u00fcspansiyon",
+    "ingredient_fixture": "S10.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/PEDFEN100mg5mlpediatrikurupKB_20e260f1-e32c-49c4-a911-ae914a483705.pdf",
+        "recorded_document_date": "2022-08-29",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "9111b1c3d6c726bf64285fd92ac52cf74349cbe56c804faeda3bbf52691f5a4b",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/PEDFEN100mg5mlpediatrikurupKTATABAYKOCAEL_278bba60-8628-4df1-8380-4b960271fcc2.pdf",
+        "recorded_document_date": "2022-08-29",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "2433a0d4177685da61d9b68f6d7fb12c4370af4b7c1ffe103f3ce1df4dfb10d0",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S11",
+    "product_name": "PED\u0130FEN COLD&FLU 100 mg + 15 mg + 1 mg/5 mL \u015furup",
+    "pharmaceutical_form": "\u015eurup",
+    "ingredient_fixture": "S11.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/UYGUNKBPEDFEN_12_08_2025.pdf",
+        "recorded_document_date": "2025-08-12",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "2f9c5691e77b28e8596f6343385f55f02751924af90897313e7b4ef7e34f0f2a",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/UYGUNKTPEDFEN_12_08_2025.pdf",
+        "recorded_document_date": "2025-08-12",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "05e3af87f022f64de8a137e855a3db4c264a7e604ad9217715ca5b1a108f4850",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S13",
+    "product_name": "ABILIFY 5 mg tablet",
+    "pharmaceutical_form": "Tablet",
+    "ingredient_fixture": "S13.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFY5MGTB_26a827fc-3c54-4d6d-a2c4-330f77291c92.pdf",
+        "recorded_document_date": "2026-11-15",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "432a10a000a87a4f2e1ca066f64e658ecdebe07847525d1d196a01f27ba320a1",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFY5MGTB_297ece00-f3bd-43f0-8117-d7ac25c0cf44.pdf",
+        "recorded_document_date": "2026-11-15",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "0423988a7d82ae579e5dc31358e86f463162ecec2c80169860b02d7ec23d66f2",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S14",
+    "product_name": "ABILIFY 10 mg tablet",
+    "pharmaceutical_form": "Tablet",
+    "ingredient_fixture": "S14.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFY10MGTB_b0b9138f-93ac-44f1-9b2a-f2b250cbad9c.pdf",
+        "recorded_document_date": "2026-11-15",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "e76c003595489bd11437e259a8bce444efa214c98d619beb07d5bddbed45d661",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFY10MGTB_aa0d4ad6-9043-4149-88de-da4c032e7f15.pdf",
+        "recorded_document_date": "2026-11-15",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "dc0dfbc0c6a0c92fd2e0fec117790f4c610175279a5b06a323b37ccd56ba7118",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S15",
+    "product_name": "ABILIFY 1 mg/ml oral \u00e7\u00f6zelti",
+    "pharmaceutical_form": "Oral \u00e7\u00f6zelti",
+    "ingredient_fixture": "S15.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFYZ_830151ba-006b-48f7-979e-594ab908ad24.pdf",
+        "recorded_document_date": "2026-11-15",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "eaa8ef0202df67af8b952675f4a1211d00080e2ad283c6a2bdb64a6cced53357",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFYZ_74f79e21-7dcb-4961-9d9a-b4705eb9fce5.pdf",
+        "recorded_document_date": "2026-11-15",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "3e8f928b91fc375287182b41eb99206d82ce51c08ab1418ab809a9caa190bde2",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S16",
+    "product_name": "KLAC\u0130D\u00ae 500 mg film kapl\u0131 tablet",
+    "pharmaceutical_form": "Film kapl\u0131 tablet",
+    "ingredient_fixture": "S16.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/Ekkub_70dac4f9-6082-4669-b8f9-823d6db814fe.pdf",
+        "recorded_document_date": "2026-11-19",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "8879473d16326231e184a0fea9eab7a2e4da290e0a2e43b7986ef67e78e2d7e7",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/Ekkt_08fb97af-efa3-4b40-be42-e2feca485144.pdf",
+        "recorded_document_date": "2026-11-19",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "fff700a91b71c1375d193ac27b1d5c18868bf8bb09ea9cef43edfcecf287de65",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S17",
+    "product_name": "LANSOR 30 mg mikropellet kaps\u00fcl",
+    "pharmaceutical_form": "Mikropellet kaps\u00fcl",
+    "ingredient_fixture": "S17.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/TTCKOnaylKBLANSOR30MG_4f756b96-3fd9-4639-90ac-b26107ba89c8.pdf",
+        "recorded_document_date": "2022-01-24",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "8704ba0fd864dbec010b77faef5a732a14f663398cff7fc5797bab492e0fa386",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/TTCKOnaylKTLANSOR30MG_47faa2fd-0ca4-412a-a561-654be268a213.pdf",
+        "recorded_document_date": "2022-01-24",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "2bde2f3c9f8d9223d011ebb0dbab1a70120b23fd575507c093db3bf997d9d552",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S18",
+    "product_name": "TRAVAZOL %1+%0,1 krem",
+    "pharmaceutical_form": "Krem",
+    "ingredient_fixture": "S18.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/kub.pdf_e9bb61d4-a10b-4a36-b0cd-156abaaef41f.pdf",
+        "recorded_document_date": "2020-01-14",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "5f6296868b75ead9fe9613854296e78e307b40d9c4784db189b5c506e75a75dc",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/kt.pdf_b71ce357-6ee3-4270-ba3f-e30790000bf7.pdf",
+        "recorded_document_date": "2020-01-14",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "a6759c83b70f83e84b898be534f20d1b6baba55d8a582ae782d448fa5c80d299",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S19",
+    "product_name": "VOLTAREN EMULGEL FORTE %2,32 jel",
+    "pharmaceutical_form": "Jel",
+    "ingredient_fixture": "S19.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/kb_0d772a07-7e4b-495f-944f-2723d1fb7a58.pdf",
+        "recorded_document_date": "2023-11-05",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "5e511744f074249e46b3a0d545580f6afcc727a399e8d5183b0cf1a78ac65397",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/kt_460eb01f-43da-4260-ab2b-34d4a61efa8f.pdf",
+        "recorded_document_date": "2023-11-05",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "033fb8ecc420aac8c2ed7f0b5c44c7d4afc82da92d7c39d8d93a8771f7d46798",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S20",
+    "product_name": "OTRIVINE doz ayarl\u0131 1mg/mL burun spreyi, \u00e7\u00f6zelti",
+    "pharmaceutical_form": "Doz ayarl\u0131 burun spreyi",
+    "ingredient_fixture": "S20.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/OTRIVINEdozayarl1mgmlburunspreyizeltiKUB_05_12_2024.pdf",
+        "recorded_document_date": "2024-12-05",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "493ddc0053322f4177e8f80290c356bda19938abdff4929a97853f5828e2f63d",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/OTRIVINEdozayarl1mgmlburunspreyizeltiKT_05_12_2024.pdf",
+        "recorded_document_date": "2024-12-05",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "579729ffa2d7c781f12565a2f9900aafceab6335e7bc318ce997b464bd096ecc",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S21",
+    "product_name": "ZYRTEC\u00ae 10 mg/ml oral damla",
+    "pharmaceutical_form": "Oral damla",
+    "ingredient_fixture": "S21.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/ZYRTECoraldamlaKB_969515b9-71d7-4763-a052-7882230a628f.pdf",
+        "recorded_document_date": "2023-05-05",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "846a46105197936e2d48f28d5ee7948dd05bbeecd87e0d89d06ad1e41e7e7788",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/ZYRTECoraldamlaKT_31ebbd6d-0507-40ce-a4da-aa9f7aac2ff9.pdf",
+        "recorded_document_date": "2023-05-05",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "2e0ed8bf68ca9a037a3f34a614ba0e994c56a436cec8cebc64d61e4a16a98310",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  },
+  {
+    "sample_id": "S22",
+    "product_name": "REFRESH TEARS % 0.5 g\u00f6z damlas\u0131, \u00e7\u00f6zelti",
+    "pharmaceutical_form": "Oftalmik \u00e7\u00f6zelti",
+    "ingredient_fixture": "S22.json",
+    "fixture_validation_status": "DRAFT",
+    "status": "PENDING_REVIEW",
+    "documents": [
+      {
+        "document_type": "KUB",
+        "source_url": "https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/e529b60e-4aa5-457a-b1e9-e84948e7a9f5.pdf",
+        "recorded_document_date": "2019-01-04",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "dccc494da8001a42bfe7ac8d637536bf81b0109395c1a73e1a48d98f4fc88035",
+        "local_sha256": null,
+        "review_sections": [
+          "1",
+          "2",
+          "3",
+          "6.1"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      },
+      {
+        "document_type": "KT",
+        "source_url": "https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/7c6a041a-3620-40a7-9029-d79a9a85c065.pdf",
+        "recorded_document_date": "2019-01-04",
+        "recorded_date_type": "APPROVAL",
+        "recorded_access_date": "2026-12-07",
+        "recorded_sha256": "e2335a65138b10a243fec5724b90260284d53fa8d950652096437a1151724ab9",
+        "local_sha256": null,
+        "review_sections": [
+          "title",
+          "1",
+          "ingredients"
+        ],
+        "page_references": null,
+        "discrepancies": [
+          "PDF_MISSING"
+        ]
+      }
+    ]
+  }
+]
