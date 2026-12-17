@@ -44,3 +44,15 @@ S07 için kayıtlı adreslerin içeriği ilk denemede alınamadı. TİTCK arama 
 
 - [S07 KÜB](https://www.titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN500_25_12_2024.pdf#page=16)
 - [S07 KT](https://www.titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN500_25_12_2024.pdf#page=1)
+
+### S02 ve S03 form ve kombinasyon kontrolü
+
+S02 oral süspansiyonun ürün kimliği ve 5 mL başına 120 mg parasetamol bilgisi KÜB sayfa 1 ve KT sayfa 1 ile uyumlu. KÜB sayfa 12 bölüm 6.1 ile KT sayfa 1 aynı 10 yardımcı maddeyi listeliyor. Süspansiyon bileşimi tablet kayıtlarına taşınmadı.
+
+- [S02 KÜB](https://www.titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLSSP_16_07_2026.pdf#page=12)
+- [S02 KT](https://www.titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLSSP_16_07_2026.pdf#page=1)
+
+S03 PAROL PLUS tabletin üç etken maddesi ve 250/150/50 mg miktarları iki belgenin ilk sayfasında uyumlu. KÜB sayfa 20 bölüm 6.1, povidon derecesini ve etil alkolün üretim sırasında buharlaştığını belirtir. KT sayfa 1 genel povidon ve etil alkol adlarını verir. Son üründeki etil alkol durumu ve normalleştirilmiş kayıt bağımsız incelemeye bırakıldı.
+
+- [S03 KÜB](https://www.titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLPLUSTB_000c47f6-e368-4446-95d6-340cf8fbdfe4.pdf#page=20)
+- [S03 KT](https://www.titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLPLUSTB_18fbf98b-f02f-457d-814f-71f25acc5f4a.pdf#page=1)
