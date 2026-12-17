@@ -455,6 +455,9 @@ def extract_kub(path: Path) -> dict:
     lines = [l for p in pages for l in p]
     spans = find_sections(lines)
 
+    line_pages = [page for page, content in enumerate(pages, start=1) for _ in content]
+    section_heading_pages = {key: line_pages[start] for key, (start, _) in spans.items()}
+
     s1 = section_body(lines, spans, "1")
     product_name = " ".join(s1).strip()
     product_name = re.split(r"\s{2,}|2\.\s*KAL", product_name)[0][:200]
@@ -473,6 +476,7 @@ def extract_kub(path: Path) -> dict:
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "stats": stats,
         "sections_found": sorted(spans, key=lambda k: spans[k][0]),
+        "section_heading_pages": section_heading_pages,
         "sections_missing": [k for k, *_ in KUB_HEADINGS if k not in spans],
         "product_name": product_name,
         "active_block": s2["active_block"],
@@ -514,7 +518,9 @@ def main():
                 kt_pages, kt_stats = read_pdf(kt)
                 res.update(parse_kt([l for p in kt_pages for l in p]))
                 res["kt_stats"] = kt_stats
+                res["kt_sha256"] = hashlib.sha256(kt.read_bytes()).hexdigest()
             res["sample_id"] = sid
+            res["verification_status"] = "PENDING_REVIEW"
             (out / "json" / f"{sid}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
             rows.append({
                 "sample_id": sid,
