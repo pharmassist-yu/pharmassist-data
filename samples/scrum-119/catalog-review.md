@@ -8,7 +8,9 @@ python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf | Se
 
 Kuyruk kaynak kayıtlarındaki URL, belge tarihi, erişim tarihi ve özeti saklar. Yerel PDF varsa SHA-256 karşılaştırması yapar. Yerel belge eksikliği veya uyuşmazlık inceleme gerektirir. SHA-256 eşleşmesi kayıt ile dosya arasındaki bağı doğrular. PDF'lerin yeniden dağıtım koşulları netleşene kadar yalnızca referansları paylaşın.
 
-TİTCK ile iletişime geçecek proje veri sahibi için talep metni:
+Proje veri sahibi talebe [20 ürünlük kaynak listesini](titck-supported-products.csv) ekleyebilir. TİTCK, bilgi edinme başvuruları için CİMER kanalını belirtir. [TİTCK iletişim sayfası](https://www.titck.gov.tr/iletisim)
+
+Talep metni:
 
 > Üniversite bitirme projemiz PharmAssist kapsamında ekli listedeki 20 ürüne ait KÜB ve KT belgelerinin kontrollü biçimde indirilip yerelde saklanması, ürün kimliği ve bileşiminin doğrulanması, etken ve yardımcı madde adları ile miktarlarının kaynak atfıyla uygulama veritabanında kullanılması için geçerli koşulları bildirmenizi rica ederiz. Belgelerden kısa kaynak alıntılarının ekip içi inceleme paketinde saklanması ve türetilmiş alanların açık kaynak depoda veya uygulama API'sinde yayımlanması ayrı ayrı mümkün müdür? İzin, atıf, saklama süresi ve istek sıklığı koşullarını belirtmenizi rica ederiz.
 
