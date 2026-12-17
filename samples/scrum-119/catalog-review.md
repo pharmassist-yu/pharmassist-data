@@ -77,3 +77,5 @@ SCRUM-119 ile aynı 20 ürün ve 40 belge özeti doğrulandı. Ürün başına e
 | S22 | 1 | pH ayarı açıklamasının sözcük sırası farklı. |
 
 Metin eşleşmesi, farmasötik eşdeğerlik veya bağımsız onay anlamına gelmez. Uzman kararı için üretilen CSV'de kimlik, kaynak ve sayfa korunur. Test amaçlı dry-run dosyası bütün adayları PENDING_REVIEW olarak taşıdığından backend aracı dosyayı reddeder. Bu kontrol yeni bileşenler için DB yazımı yapmaz.
+
+Bağımsız inceleme tamamlandığında aynı hazırlama komutuna --reviewed-csv yolunu ekleyin. Bütün adayların kararı, inceleyen ve tarihi girilmiş olmalı. Araç kaynak kimliği, özet ve metin alanlarında değişiklik kabul etmez. Onaylanan satırların standart adları da doldurulmalıdır. Geçerli incelemeden sonra excipient-reviewed-import.csv üretilir. Mevcut inceleme ve dışa aktarım dosyalarının üzerine yazılmaz.

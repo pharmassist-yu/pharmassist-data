@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import Counter
+from datetime import date
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
@@ -26,8 +27,8 @@ def comparison_text(value):
     return " " + " ".join(re.findall(r"[^\W_]+", without_marks)) + " "
 
 
-def write_csv(path, rows):
-    with path.open("w", newline="", encoding="utf-8") as stream:
+def write_csv(path, rows, mode="w"):
+    with path.open(mode, newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
@@ -52,7 +53,40 @@ def source_metadata(path, sample_id, kind, fixture, candidate):
     }
 
 
-def build(fixtures, pdf_dir, extracted, output):
+IMPORT_COLUMNS = ("standard_name", "name_tr", "parent_standard_name", "source_text", "kub_url", "reviewer_decision")
+SOURCE_COLUMNS = ("sample_id", "product_name", "kub_page", "kub_sha256", "kt_url", "kt_sha256", "source_text", "kub_url")
+
+
+def read_csv(path):
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        return list(csv.DictReader(stream))
+
+
+def write_reviewed_import(path, candidates, reviewed_path):
+    reviewed = read_csv(reviewed_path)
+
+    def identity(row):
+        return tuple(str(row.get(key, "")) for key in SOURCE_COLUMNS)
+
+    if Counter(map(identity, candidates)) != Counter(map(identity, reviewed)):
+        raise ValueError("Reviewed CSV must contain every original candidate with unchanged source fields")
+    for index, row in enumerate(reviewed, start=2):
+        if row.get("reviewer_decision") not in {"APPROVED", "REJECTED"}:
+            raise ValueError(f"Row {index}: an explicit review decision is required")
+        if not row.get("reviewer", "").strip():
+            raise ValueError(f"Row {index}: reviewer is required")
+        try:
+            date.fromisoformat(row.get("review_date", ""))
+        except ValueError as error:
+            raise ValueError(f"Row {index}: ISO review date is required") from error
+        if row["reviewer_decision"] == "APPROVED" and not all(row.get(key, "").strip() for key in ("standard_name", "name_tr")):
+            raise ValueError(f"Row {index}: approved rows need both reviewed ingredient names")
+    if not any(row["reviewer_decision"] == "APPROVED" for row in reviewed):
+        raise ValueError("Reviewed CSV contains no approved excipients")
+    write_csv(path, [{key: row.get(key, "") for key in IMPORT_COLUMNS} for row in reviewed], mode="x")
+
+
+def build(fixtures, pdf_dir, extracted, output, reviewed_path=None):
     excipients = []
     inventory = []
     for path in sorted(fixtures.glob("S[0-9][0-9].json")):
@@ -109,9 +143,12 @@ def build(fixtures, pdf_dir, extracted, output):
         raise ValueError("No complete products or excipient candidates found")
     output.mkdir(parents=True, exist_ok=True)
     (output / "source-review.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_csv(output / "excipient-review.csv", excipients)
-    columns = ("standard_name", "name_tr", "parent_standard_name", "source_text", "kub_url", "reviewer_decision")
-    write_csv(output / "excipient-pending-dry-run.csv", [{k: row[k] for k in columns} for row in excipients])
+    review_sheet = output / "excipient-review.csv"
+    if not review_sheet.exists():
+        write_csv(review_sheet, excipients)
+    write_csv(output / "excipient-pending-dry-run.csv", [{k: row[k] for k in IMPORT_COLUMNS} for row in excipients])
+    if reviewed_path:
+        write_reviewed_import(output / "excipient-reviewed-import.csv", excipients, reviewed_path)
     comparisons = Counter(row["active_fixture_comparison"] for row in inventory)
     print(f"{len(inventory)} products, {2 * len(inventory)} source documents, {len(excipients)} excipient candidates")
     print(dict(comparisons))
@@ -124,8 +161,9 @@ def main():
     parser.add_argument("--pdf-dir", type=Path, required=True)
     parser.add_argument("--extraction", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--reviewed-csv", type=Path, help="export the import file after independent review")
     args = parser.parse_args()
-    build(args.fixtures, args.pdf_dir, args.extraction, args.output)
+    build(args.fixtures, args.pdf_dir, args.extraction, args.output, args.reviewed_csv)
 
 
 if __name__ == "__main__":
