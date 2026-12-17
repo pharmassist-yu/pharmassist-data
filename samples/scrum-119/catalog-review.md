@@ -30,3 +30,12 @@ python source/p13b_extraction/kub_extract.py --manifest catalog-manifest.local.c
 
 - [S01 KÜB](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf)
 - [S01 KT](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf)
+
+### S07 ve S08 varyant kontrolü
+
+S08 için resmî KÜB sayfa 1, bölüm 1–3 ve KT sayfa 1 ürün adında, film kaplı tablet formunda ve 875 mg/125 mg bileşiminde uyumlu. KT dosya adında 825 geçmesine rağmen belge başlığı ve miktarlar S08 ile eşleşiyor. KÜB sayfa 15 bölüm 6.1 ve KT sayfa 1 yardımcı madde listeleri de eşleşiyor. Kayıt bağımsız onay bekliyor.
+
+- [S08 KÜB](https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN875MG_25_12_2024.pdf#page=15)
+- [S08 KT](https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN825_25_12_2024.pdf#page=1)
+
+S07 için kayıtlı 500 mg varyantına ait iki bağlantının içeriği bu oturumda alınamadı. İnceleyen kişi TİTCK listesinden S07 KÜB ve KT bağlantılarını yeniden doğrulamalı. S08 bileşimi S07 kaydına taşınmadı.
