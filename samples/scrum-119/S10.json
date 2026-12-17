@@ -1,0 +1,117 @@
+{
+  "sample_id": "S10",
+  "product_name": "PEDİFEN® 100 mg /5 ml pediatrik şurup",
+  "active_ingredients": [
+    {
+      "name": "ibuprofen",
+      "strength_value": 100,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_VOLUME",
+      "per_value": 5,
+      "per_unit": "mL",
+      "strength_text_source": "100 mg ibuprofen içerir.",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Süspansiyon",
+  "routes": [
+    "ORAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/PEDFEN100mg5mlpediatrikurupKB_20e260f1-e32c-49c4-a911-ae914a483705.pdf",
+      "document_date": "2022-08-29",
+      "accessed_on": "2026-12-07",
+      "sha256": "9111b1c3d6c726bf64285fd92ac52cf74349cbe56c804faeda3bbf52691f5a4b",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/PEDFEN100mg5mlpediatrikurupKTATABAYKOCAEL_278bba60-8628-4df1-8380-4b960271fcc2.pdf",
+      "document_date": "2022-08-29",
+      "accessed_on": "2026-12-07",
+      "sha256": "2433a0d4177685da61d9b68f6d7fb12c4370af4b7c1ffe103f3ce1df4dfb10d0",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "routes": [
+        "KÜB 4.2",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}

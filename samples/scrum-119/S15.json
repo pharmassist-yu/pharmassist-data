@@ -1,0 +1,116 @@
+{
+  "sample_id": "S15",
+  "product_name": "ABILIFY 1 mg/ml oral çözelti",
+  "active_ingredients": [
+    {
+      "name": "aripiprazol",
+      "strength_value": 1,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_VOLUME",
+      "per_value": 1,
+      "per_unit": "mL",
+      "strength_text_source": "Her ml’de 1 mg aripiprazol içerir.",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Oral çözelti",
+  "routes": [
+    "ORAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFYZ_830151ba-006b-48f7-979e-594ab908ad24.pdf",
+      "document_date": "2026-11-15",
+      "accessed_on": "2026-12-07",
+      "sha256": "eaa8ef0202df67af8b952675f4a1211d00080e2ad283c6a2bdb64a6cced53357",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFYZ_74f79e21-7dcb-4961-9d9a-b4705eb9fce5.pdf",
+      "document_date": "2026-11-15",
+      "accessed_on": "2026-12-07",
+      "sha256": "3e8f928b91fc375287182b41eb99206d82ce51c08ab1418ab809a9caa190bde2",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 3"
+      ],
+      "routes": [
+        "KÜB 4.2",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      },
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}

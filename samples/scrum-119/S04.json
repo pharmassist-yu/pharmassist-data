@@ -1,0 +1,126 @@
+{
+  "sample_id": "S04",
+  "product_name": "PAROL-K 500 mg/10 mg Tablet",
+  "active_ingredients": [
+    {
+      "name": "Parasetamol",
+      "strength_value": 500,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_UNIT_DOSE",
+      "per_value": 1,
+      "per_unit": "tablet",
+      "strength_text_source": "Parasetamol 500 mg",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "name": "Kodein fosfat",
+      "strength_value": 10,
+      "strength_unit": "mg",
+      "concentration_basis": "PER_UNIT_DOSE",
+      "per_value": 1,
+      "per_unit": "tablet",
+      "strength_text_source": "Kodein fosfat 10 mg (10 mg kodein fosfata eşdeğer 10,226 mg kodein fosfat hemihidrat içerir)",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "pharmaceutical_form": "Tablet",
+  "routes": [
+    "ORAL"
+  ],
+  "sources": {
+    "KUB": {
+      "url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/ek41311kubtemiz_15_04_2026.pdf",
+      "document_date": "2026-03-30",
+      "accessed_on": "2026-12-05",
+      "sha256": "b68a05af91a10f5e1f6556c010074264fba5d5a4034ed41d542d4d6f4a83ffed",
+      "document_title": "KISA ÜRÜN BİLGİSİ",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    },
+    "KT": {
+      "url": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/ek61312kttemiz_15_04_2026.pdf",
+      "document_date": "2026-03-30",
+      "accessed_on": "2026-12-05",
+      "sha256": "bfe3a3db10657ea46de2297d990112f459b028edf3eea5fe8dd8933c563d7531",
+      "document_title": "KULLANMA TALİMATI",
+      "last_review_date": "2026-12-07",
+      "document_date_type": "APPROVAL"
+    }
+  },
+  "validation": {
+    "validation_status": "DRAFT",
+    "source_checked_on": "2026-12-07",
+    "last_review_date": null,
+    "name_status": "VERIFIED",
+    "form_status": "VERIFIED",
+    "route_status": "VERIFIED",
+    "field_sources": {
+      "product_name": [
+        "KÜB 1",
+        "KT başlığı"
+      ],
+      "active_ingredients": [
+        "KÜB 2",
+        "KT 1"
+      ],
+      "pharmaceutical_form": [
+        "KÜB 3"
+      ],
+      "routes": [
+        "KÜB 4.2 Uygulama şekli",
+        "KT giriş"
+      ],
+      "pregnancy": [],
+      "breastfeeding": []
+    },
+    "missing_fields": [
+      {
+        "field": "pregnancy",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Hamilelik"
+        ]
+      },
+      {
+        "field": "breastfeeding",
+        "source_sections": [
+          "KÜB 4.6",
+          "KT 2 Emzirme"
+        ]
+      },
+      {
+        "field": "interactions",
+        "source_sections": [
+          "KÜB 4.5",
+          "KT 2"
+        ]
+      },
+      {
+        "field": "contraindications",
+        "source_sections": [
+          "KÜB 4.3",
+          "KT 2"
+        ]
+      }
+    ],
+    "clinical_section_coverage": {
+      "PREGNANCY_LACTATION": "NOT_EXTRACTED",
+      "INTERACTIONS": "NOT_EXTRACTED",
+      "CONTRAINDICATIONS": "NOT_EXTRACTED"
+    },
+    "clinical_field_review": {
+      "pregnancy": {
+        "capture_method": null,
+        "kt_compared": false
+      },
+      "breastfeeding": {
+        "capture_method": null,
+        "kt_compared": false
+      }
+    }
+  },
+  "pregnancy": null,
+  "breastfeeding": null,
+  "interactions": null,
+  "contraindications": null
+}
