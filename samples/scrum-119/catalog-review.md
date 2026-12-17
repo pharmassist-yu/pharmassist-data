@@ -14,7 +14,15 @@ TİTCK ile iletişime geçecek proje veri sahibi için talep metni:
 
 Erişim ve kullanım koşulları belirlendiğinde mevcut P-13b indiricisi ile KÜB/KT çiftleri edinilir ve çıkarıcı çalıştırılır. Ek altı ürünün URL'leri `new_source_documents.csv` içindedir. İnceleyen kişi her ürün için ad, güç, form, KÜB 2 ve 6.1 ile KT bileşimini karşılaştırır. Kaynak sayfası, miktar ve birim, tuz/hidrat ifadesi, normalleştirilmiş ad ve çözülemeyen farklar kaydedilir. Boş veya okunamayan bölüm tekrar incelemeye kalır. Bağımsız inceleyen kişi onay tarihini ve kararını kaydeder. Yalnızca onaylanan satırlar kontrollü backend içe aktarma aracına verilir.
 
-For supported-sample retrieval after the access and usage review, run the downloader with the original manifest, then run it again with `--manifest samples/scrum-119/new_source_documents.csv`. Both commands use the same cache. The downloader stores retrieval time and SHA-256 alongside each completed download. Extract both manifests into separate local output folders with `kub_extract.py --manifest PATH --pdf-dir samples/pdf --out LOCAL_DIR`. The extractor records the 1-based PDF page of each detected KÜB section heading. Review output remains PENDING_REVIEW.
+Kaynak kullanım koşulları belirlendikten sonra yalnızca desteklenen 20 ürünü indirmek ve çıkarmak için depo kökünden çalıştırın.
+
+```powershell
+python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf --download-manifest > catalog-manifest.local.csv
+python source/p13b_extraction/download_samples.py --manifest catalog-manifest.local.csv
+python source/p13b_extraction/kub_extract.py --manifest catalog-manifest.local.csv --pdf-dir samples/pdf --out catalog-extraction.local
+```
+
+İndirici her tamamlanan PDF için yerel alım zamanını ve SHA-256 özetini yazar. Çıkarıcı algılanan KÜB bölüm başlığının 1 tabanlı PDF sayfasını kaydeder. Çıkarım PENDING_REVIEW durumunda kalır.
 
 ## Kaynak çapraz kontrolü
 

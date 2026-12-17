@@ -1,7 +1,9 @@
 """Build the SCRUM-133 review queue from the SCRUM-119 supported products."""
 import argparse
+import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -68,8 +70,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=Path, default=ROOT / "samples" / "scrum-119")
     parser.add_argument("--pdf-dir", required=True, type=Path)
+    parser.add_argument("--download-manifest", action="store_true", help="emit CSV for download_samples.py")
     args = parser.parse_args()
-    print(json.dumps(build_queue(args.samples, args.pdf_dir), ensure_ascii=True, indent=2))
+    queue = build_queue(args.samples, args.pdf_dir)
+    if args.download_manifest:
+        writer = csv.DictWriter(sys.stdout, fieldnames=["sample_id", "kub_url", "kt_url"], lineterminator="\n")
+        writer.writeheader()
+        for row in queue:
+            sources = {doc["document_type"]: doc["source_url"] for doc in row["documents"]}
+            writer.writerow({"sample_id": row["sample_id"], "kub_url": sources["KUB"], "kt_url": sources["KT"]})
+    else:
+        print(json.dumps(queue, ensure_ascii=True, indent=2))
 
 
 if __name__ == "__main__":
