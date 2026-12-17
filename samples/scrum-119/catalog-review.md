@@ -3,7 +3,7 @@
 Kapsam, SCRUM-119 veri setindeki 20 üründür. S06 kapsam kararı için ertelendi. S12, S10 ürününün eski belge sürümüdür. S01–S22 arasındaki kimlikleri yeniden numaralandırmayın.
 
 ```powershell
-python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf > catalog-review-queue.local.json
+python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf | Set-Content -Encoding utf8 catalog-review-queue.local.json
 ```
 
 Kuyruk kaynak kayıtlarındaki URL, belge tarihi, erişim tarihi ve özeti saklar. Yerel PDF varsa SHA-256 karşılaştırması yapar. Yerel belge eksikliği veya uyuşmazlık inceleme gerektirir. SHA-256 eşleşmesi kayıt ile dosya arasındaki bağı doğrular. PDF'lerin yeniden dağıtım koşulları netleşene kadar yalnızca referansları paylaşın.
@@ -17,7 +17,7 @@ Erişim ve kullanım koşulları belirlendiğinde mevcut P-13b indiricisi ile K�
 Kaynak kullanım koşulları belirlendikten sonra yalnızca desteklenen 20 ürünü indirmek ve çıkarmak için depo kökünden çalıştırın.
 
 ```powershell
-python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf --download-manifest > catalog-manifest.local.csv
+python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf --download-manifest | Set-Content -Encoding utf8 catalog-manifest.local.csv
 python source/p13b_extraction/download_samples.py --manifest catalog-manifest.local.csv
 python source/p13b_extraction/kub_extract.py --manifest catalog-manifest.local.csv --pdf-dir samples/pdf --out catalog-extraction.local
 ```
