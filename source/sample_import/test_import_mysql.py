@@ -160,5 +160,116 @@ class MySqlImportTest(unittest.TestCase):
         self.assertEqual(self.counts("it-tls")[:2], (1, 1))
 
 
+    def test_5_ingredient_ids_remain_stable_across_dataset_versions(self):
+        import copy
+        from test_import_samples import RECORD
+
+        version_a = "it-identity-v1"
+        version_b = "it-identity-v2"
+
+        def synthetic_file(sample_id, product_name, ingredient_name, filename):
+            record = copy.deepcopy(RECORD)
+            record["sample_id"] = sample_id
+            record["product_name"] = product_name
+            record["active_ingredients"][0]["name"] = ingredient_name
+            record["active_ingredients"][0]["strength_text_source"] = (
+                "500 mg " + ingredient_name
+            )
+            target = self.dir / filename
+            target.write_text(
+                json.dumps(record, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            return str(target)
+
+        def identity_rows(version):
+            return self.query("""
+                SELECT t.sample_id, p.medication_id,
+                       a.ingredient_id, a.standard_name
+                FROM sample_medication_import t
+                JOIN dataset_version v
+                  ON v.dataset_version_id = t.dataset_version_id
+                JOIN medication_product p
+                  ON p.medication_id = t.medication_id
+                JOIN medication_active_ingredient m
+                  ON m.medication_id = p.medication_id
+                JOIN active_ingredient a
+                  ON a.ingredient_id = m.ingredient_id
+                WHERE v.version_label = %s
+                ORDER BY t.sample_id, a.ingredient_id
+                """, (version,))
+
+        first = synthetic_file(
+            "T91", "SYNTHETIC ID PRODUCT A",
+            "synthetic identity alpha", "identity-v1.json",
+        )
+
+        second = synthetic_file(
+            "T91", "SYNTHETIC ID PRODUCT A",
+            "SYNTHETIC IDENTITY ALPHA", "identity-v2.json",
+        )
+
+        distinct = synthetic_file(
+            "T92", "SYNTHETIC ID PRODUCT B",
+            "synthetic identity beta", "identity-distinct.json",
+        )
+
+        code, _, err = self.run_main(
+            ["--dataset-version", version_a, first], self.local,
+        )
+        self.assertEqual(code, 0, err)
+
+        original = identity_rows(version_a)
+        self.assertEqual(len(original), 1)
+
+        original_id = original[0][2]
+        self.assertGreater(original_id, 0)
+
+        code, out, err = self.run_main(
+            ["--dataset-version", version_a, first], self.local,
+        )
+        self.assertEqual(code, 0, err)
+        self.assertIn("already imported", out)
+        self.assertEqual(identity_rows(version_a), original)
+
+        code, _, err = self.run_main(
+            ["--dataset-version", version_b, second, distinct],
+            self.local,
+        )
+        self.assertEqual(code, 0, err)
+
+        updated = identity_rows(version_b)
+        self.assertEqual(len(updated), 2)
+
+        by_sample = {row[0]: row for row in updated}
+
+        self.assertEqual(by_sample["T91"][2], original_id)
+        self.assertEqual(
+            by_sample["T91"][3], "synthetic identity alpha",
+        )
+
+        self.assertNotEqual(by_sample["T92"][2], original_id)
+        self.assertNotEqual(by_sample["T91"][1], original[0][1])
+        self.assertEqual(identity_rows(version_a), original)
+
+        identities = self.query("""
+            SELECT ingredient_id, standard_name
+            FROM active_ingredient
+            WHERE standard_name IN (%s, %s)
+            ORDER BY standard_name
+            """, ("synthetic identity alpha", "synthetic identity beta"))
+
+        self.assertEqual(len(identities), 2)
+        self.assertEqual(identities[0][0], original_id)
+        self.assertEqual(identities[1][0], by_sample["T92"][2])
+
+        code, _, err = self.run_main(
+            ["--dataset-version", version_b, second, distinct],
+            self.local,
+        )
+        self.assertEqual(code, 0, err)
+        self.assertEqual(identity_rows(version_b), updated)
+        self.assertEqual(identity_rows(version_a), original)
+
 if __name__ == "__main__":
     unittest.main()

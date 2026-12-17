@@ -215,3 +215,57 @@ JOIN active_ingredient AS ingredient ON ingredient.ingredient_id = composition.i
 JOIN unit ON unit.unit_id = composition.strength_unit_id
 WHERE version.version_label = 'scrum-119' AND track.sample_id = 'S01';
 ```
+
+## Active ingredient identity stability
+
+Related issues: SCRUM-127, SCRUM-133, SCRUM-134, SCRUM-137.
+
+### Catalog maintenance policy
+
+- Active ingredient IDs must remain stable within the same database.
+- Never recycle an ingredient ID for a different substance.
+- Do not delete referenced ingredient records or rebuild the catalog
+  independently of existing patient profiles.
+- Correct display names without changing the established identity.
+- Standard-name changes and synonym mappings require independent review.
+- Do not automatically merge clinically distinct substances.
+- Clients must use backend-issued catalog IDs rather than temporary IDs.
+- Allergy assessment must compare reviewed active ingredient identifiers.
+- Missing or unverified references must not be interpreted as proof of safety.
+
+### Verified behavior
+
+The importer reuses existing ingredient IDs through the unique standard-name
+constraint and LAST_INSERT_ID mechanism.
+
+The integration test
+`test_5_ingredient_ids_remain_stable_across_dataset_versions`
+verifies:
+
+- Repeated imports preserve ingredient IDs.
+- The same normalized name retains its ID across dataset versions.
+- Case differences do not create a new ingredient identity.
+- Distinct synthetic ingredients receive distinct IDs.
+- Medication-to-ingredient references remain consistent.
+- Previously imported records remain unchanged.
+
+### Independent local verification
+
+Date: 2026-12-17
+
+- MySQL 8.4.13: 4 local integration tests passed.
+- Python unit regression: 15 tests passed.
+- Total executed tests: 19 passed, 0 failed, 0 skipped.
+- Temporary database resources were removed.
+- No Azure or Render resources were accessed.
+
+The real remote TLS integration test was not executed in this verification.
+
+### Limitations
+
+The current tests establish ID stability for matching normalized names
+inside the same database. They do not establish identity equivalence
+for renamed substances, synonyms or independently rebuilt databases.
+
+The catalog maintenance rules above are operational requirements.
+They are not all enforced automatically by the current schema.
