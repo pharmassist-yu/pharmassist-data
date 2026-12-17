@@ -15,3 +15,10 @@ TİTCK ile iletişime geçecek proje veri sahibi için talep metni:
 Erişim ve kullanım koşulları belirlendiğinde mevcut P-13b indiricisi ile KÜB/KT çiftleri edinilir ve çıkarıcı çalıştırılır. Ek altı ürünün URL'leri `new_source_documents.csv` içindedir. İnceleyen kişi her ürün için ad, güç, form, KÜB 2 ve 6.1 ile KT bileşimini karşılaştırır. Kaynak sayfası, miktar ve birim, tuz/hidrat ifadesi, normalleştirilmiş ad ve çözülemeyen farklar kaydedilir. Boş veya okunamayan bölüm tekrar incelemeye kalır. Bağımsız inceleyen kişi onay tarihini ve kararını kaydeder. Yalnızca onaylanan satırlar kontrollü backend içe aktarma aracına verilir.
 
 For supported-sample retrieval after the access and usage review, run the downloader with the original manifest, then run it again with `--manifest samples/scrum-119/new_source_documents.csv`. Both commands use the same cache. The downloader stores retrieval time and SHA-256 alongside each completed download. Extract both manifests into separate local output folders with `kub_extract.py --manifest PATH --pdf-dir samples/pdf --out LOCAL_DIR`. The extractor records the 1-based PDF page of each detected KÜB section heading. Review output remains PENDING_REVIEW.
+
+## Kaynak çapraz kontrolü
+
+17 Aralık 2026 tarihinde S01 PAROL 500 mg tablet için resmî KÜB ve KT çevrimiçi görüntülendi. KÜB sayfa 1 bölüm 1–3 ve KT sayfa 1 ürün adı, form ve tablet başına 500 mg parasetamol bilgisinde uyumlu. KÜB sayfa 9 bölüm 6.1 ile KT sayfa 1 aynı dört yardımcı maddeyi listeliyor. Bu kayıt, belge içeriğinin çapraz kontrolüdür. Yerel dosya özeti, yeniden kullanım ve bağımsız onay bekliyor.
+
+- [S01 KÜB](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf)
+- [S01 KT](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf)
