@@ -242,7 +242,7 @@ def _name_words(seg: str) -> str:
     return " ".join(words)
 
 
-def parse_section2(body: list[str]) -> dict:
+def parse_section2(body: list[str], product_name: str = "") -> dict:
     text = "\n".join(body)
     f = fold(text)
     m_act = re.search(r"etkin\s+madde", f)
@@ -262,12 +262,32 @@ def parse_section2(body: list[str]) -> dict:
         else:
             basis = f"{(bm.group('pv') or bm.group('pv3') or '1').replace(',', '.')} ml"
 
+
+    # Some composition statements start with the quantity of finished product.
+    # Recognize an explicit dosage form or the exact leading product label.
+    forms = r"jelde|çözeltide|çözelti|kremde"
+    label = re.escape(product_name.split()[0]) if product_name.split() else r"(?!)"
+    basis_prefix = re.match(
+        rf"^(?:her\s+)?(?P<amount>{NUM})\s*(?P<measure>g|ml)\s+"
+        rf"(?:(?:{forms})(?=\W|$)|{label}(?=\s*[,;]))\s*[,;]?\s*",
+        act_text, re.I,
+    )
+    component_text = act_text
+    if basis_prefix:
+        basis = f"{basis_prefix['amount'].replace(',', '.')} {basis_prefix['measure'].lower()}"
+        component_text = act_text[basis_prefix.end():]
+
     joined = ""
     depth = 0
-    for ch in act_text:
+    for ch in component_text:
         depth += (ch == "(") - (ch == ")")
         joined += " " if (ch == "\n" and depth > 0) else ch
     segs = [x.strip() for x in re.split(r"\n|;|,(?!\d)", joined) if x.strip()]
+    if basis_prefix:
+        # Quantity-first pairs in a sentence can share a line, e.g. "10 mg A ve 1 mg B".
+        paired = re.compile(rf"\s+ve\s+(?={NUM}\s*{UNIT}\b)", re.I)
+        segs = [part for segment in segs for part in
+                (paired.split(segment) if STRENGTH_RE.match(segment) else [segment])]
     actives = []
     pending_name_for = None  # S11-style table: "100 mg" line followed by a name line
     for seg in segs:
@@ -462,7 +482,7 @@ def extract_kub(path: Path) -> dict:
     product_name = " ".join(s1).strip()
     product_name = re.split(r"\s{2,}|2\.\s*KAL", product_name)[0][:200]
 
-    s2 = parse_section2(section_body(lines, spans, "2"))
+    s2 = parse_section2(section_body(lines, spans, "2"), product_name)
     form, form_src = parse_form(section_body(lines, spans, "3"), product_name)
     if not s2["per_basis"] and re.search(r"tablet|kapsul|supozituvar|suppozituvar|sase|poset", fold(form)):
         s2["per_basis"] = "PER_UNIT_DOSE (1 " + form.lower() + ")"

@@ -8,15 +8,11 @@ python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf | Se
 
 Kuyruk kaynak kayıtlarındaki URL, belge tarihi, erişim tarihi ve özeti saklar. Yerel PDF varsa SHA-256 karşılaştırması yapar. Yerel belge eksikliği veya uyuşmazlık inceleme gerektirir. SHA-256 eşleşmesi kayıt ile dosya arasındaki bağı doğrular. PDF'lerin yeniden dağıtım koşulları netleşene kadar yalnızca referansları paylaşın.
 
-Proje veri sahibi talebe [20 ürünlük kaynak listesini](titck-supported-products.csv) ekleyebilir. TİTCK, bilgi edinme başvuruları için CİMER kanalını belirtir. [TİTCK iletişim sayfası](https://www.titck.gov.tr/iletisim)
+[20 ürünlük kaynak listesi](titck-supported-products.csv) resmî KÜB ve KT belge adreslerini içerir.
 
-Talep metni:
+Yerel inceleme için mevcut P-13b indiricisi ile herkese açık KÜB/KT çiftleri edinilir ve çıkarıcı çalıştırılır. Ek altı ürünün URL'leri `new_source_documents.csv` içindedir. İnceleyen kişi her ürün için ad, güç, form, KÜB 2 ve 6.1 ile KT bileşimini karşılaştırır. Kaynak sayfası, miktar ve birim, tuz/hidrat ifadesi, normalleştirilmiş ad ve çözülemeyen farklar kaydedilir. Boş veya okunamayan bölüm tekrar incelemeye kalır. Bağımsız inceleyen kişi onay tarihini ve kararını kaydeder. Yalnızca onaylanan satırlar kontrollü backend içe aktarma aracına verilir.
 
-> Üniversite bitirme projemiz PharmAssist kapsamında ekli listedeki 20 ürüne ait KÜB ve KT belgelerinin kontrollü biçimde indirilip yerelde saklanması, ürün kimliği ve bileşiminin doğrulanması, etken ve yardımcı madde adları ile miktarlarının kaynak atfıyla uygulama veritabanında kullanılması için geçerli koşulları bildirmenizi rica ederiz. Belgelerden kısa kaynak alıntılarının ekip içi inceleme paketinde saklanması ve türetilmiş alanların açık kaynak depoda veya uygulama API'sinde yayımlanması ayrı ayrı mümkün müdür? İzin, atıf, saklama süresi ve istek sıklığı koşullarını belirtmenizi rica ederiz.
-
-Erişim ve kullanım koşulları belirlendiğinde mevcut P-13b indiricisi ile KÜB/KT çiftleri edinilir ve çıkarıcı çalıştırılır. Ek altı ürünün URL'leri `new_source_documents.csv` içindedir. İnceleyen kişi her ürün için ad, güç, form, KÜB 2 ve 6.1 ile KT bileşimini karşılaştırır. Kaynak sayfası, miktar ve birim, tuz/hidrat ifadesi, normalleştirilmiş ad ve çözülemeyen farklar kaydedilir. Boş veya okunamayan bölüm tekrar incelemeye kalır. Bağımsız inceleyen kişi onay tarihini ve kararını kaydeder. Yalnızca onaylanan satırlar kontrollü backend içe aktarma aracına verilir.
-
-Kaynak kullanım koşulları belirlendikten sonra yalnızca desteklenen 20 ürünü indirmek ve çıkarmak için depo kökünden çalıştırın.
+Yerel incelemede yalnızca desteklenen 20 ürün işlenir. Depo kökünden çalıştırın.
 
 ```powershell
 python source/p13b_extraction/catalog_review_queue.py --pdf-dir samples/pdf --download-manifest | Set-Content -Encoding utf8 catalog-manifest.local.csv
@@ -28,7 +24,7 @@ python source/p13b_extraction/kub_extract.py --manifest catalog-manifest.local.c
 
 ## Kaynak çapraz kontrolü
 
-17 Aralık 2026 tarihinde S01 PAROL 500 mg tablet için resmî KÜB ve KT çevrimiçi görüntülendi. KÜB sayfa 1 bölüm 1–3 ve KT sayfa 1 ürün adı, form ve tablet başına 500 mg parasetamol bilgisinde uyumlu. KÜB sayfa 9 bölüm 6.1 ile KT sayfa 1 aynı dört yardımcı maddeyi listeliyor. Bu kayıt, belge içeriğinin çapraz kontrolüdür. Yerel dosya özeti, yeniden kullanım ve bağımsız onay bekliyor.
+17 Aralık 2026 tarihinde S01 PAROL 500 mg tablet için resmî KÜB ve KT çevrimiçi görüntülendi. KÜB sayfa 1 bölüm 1–3 ve KT sayfa 1 ürün adı, form ve tablet başına 500 mg parasetamol bilgisinde uyumlu. KÜB sayfa 9 bölüm 6.1 ile KT sayfa 1 aynı dört yardımcı maddeyi listeliyor. Bu kayıt, belge içeriğinin çapraz kontrolüdür. Yerel dosya özetleri SCRUM-119 kayıtlarıyla eşleşti. Bağımsız bileşim onayı bekliyor.
 
 - [S01 KÜB](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf)
 - [S01 KT](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf)
@@ -56,3 +52,28 @@ S03 PAROL PLUS tabletin üç etken maddesi ve 250/150/50 mg miktarları iki belg
 
 - [S03 KÜB](https://www.titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLPLUSTB_000c47f6-e368-4446-95d6-340cf8fbdfe4.pdf#page=20)
 - [S03 KT](https://www.titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLPLUSTB_18fbf98b-f02f-457d-814f-71f25acc5f4a.pdf#page=1)
+
+## İnceleme paketi
+
+PDF, indirme makbuzu, çıkarım ve SCRUM-119 belge özetlerini karşılaştırıp uzman inceleme tablolarını oluşturmak için:
+
+    python source/p13b_extraction/prepare_catalog_review.py --fixtures samples/scrum-119 --pdf-dir samples/pdf --extraction catalog-extraction.local --output samples/pdf/catalog-review
+
+Etken madde karşılaştırması ad, miktar ve birimi kapsar. Miktar bazını, tuz/hidrat bilgisini ve KT uyumunu inceleyen kişi doğrular. Yardımcı madde standart adı ve üst terimi inceleme öncesinde boş kalır. Uzman, kaynak satırını ve kararını ürün bazında kaydeder. Ham PDF ve aday paket Git dışında saklanır.
+
+### Yerel çıkarım karşılaştırması
+
+SCRUM-119 ile aynı 20 ürün ve 40 belge özeti doğrulandı. Ürün başına etken madde adı, miktarı ve birimi, üç ayrıştırma düzeltmesinden sonra 20 kayıtta da SCRUM-119 ile eşleşti. 175 yardımcı madde adayının 157'si KT çıkarımında doğrudan metin eşleşmesi verdi. Aşağıdaki 18 satır bağımsız incelemeye yönlendirildi.
+
+| Örnek | Satır | İnceleme notu |
+| --- | ---: | --- |
+| S02 | 1 | Yardımcı madde adı KT'de satır sonundan bölünüyor. |
+| S03 | 2 | KÜB povidon derecesini ve etil alkol için üretim açıklamasını belirtiyor. Bunları ayrı kaynak bilgisi olarak koruyun. |
+| S10 | 2 | Sorbitol için KÜB ek nitelik veriyor. Boya adındaki boşluk farkı gözden geçirilmeli. |
+| S13, S14 | 2 | Laktozun kaynağı iki belgede farklı ifadelerle belirtiliyor. Ürün farkları korunmalı. |
+| S16 | 7 | Kelime sırası, yazım ve kaplama bileşeninin derecesi farklılıkları var. |
+| S19 | 1 | E kodu KÜB satırında var. |
+| S21 | 2 | Belgeler farklı terminoloji kullanıyor. Standart ad eşlemesi incelemede karara bağlanmalı. |
+| S22 | 1 | pH ayarı açıklamasının sözcük sırası farklı. |
+
+Metin eşleşmesi, farmasötik eşdeğerlik veya bağımsız onay anlamına gelmez. Uzman kararı için üretilen CSV'de kimlik, kaynak ve sayfa korunur. Test amaçlı dry-run dosyası bütün adayları PENDING_REVIEW olarak taşıdığından backend aracı dosyayı reddeder. Bu kontrol yeni bileşenler için DB yazımı yapmaz.
