@@ -1,4 +1,8 @@
-"""Import the curated SCRUM-119 JSON records into the Flyway V2 schema."""
+"""Import the curated SCRUM-119 JSON records into the Flyway V2 schema.
+
+The target is local MySQL (127.0.0.1) unless --remote is given. A remote target is read
+only from environment variables, always uses verified TLS and needs --confirm-target.
+"""
 
 import argparse
 import hashlib
@@ -135,6 +139,16 @@ def import_record(cursor, record, digest, version):
         raise ValueError("sample ID already imported with different file content in this dataset version")
     if medication_id is not None:
         return medication_id, "already imported"
+    cursor.execute("""
+        SELECT t.sample_id FROM medication_product p
+        JOIN sample_medication_import t ON t.medication_id = p.medication_id
+        WHERE p.dataset_version_id = %s AND p.product_name = %s AND t.sample_id <> %s
+        FOR UPDATE
+        """, (version_id, record["product_name"], record["sample_id"]))
+    other = cursor.fetchone()
+    if other is not None:
+        raise ValueError(f"product already imported as sample {other[0]} in this dataset version;"
+                         " changed records are not overwritten")
 
     form = record["pharmaceutical_form"].strip()
     form_code = hashlib.sha256(form.casefold().encode("utf-8")).hexdigest()[:40]
@@ -274,14 +288,74 @@ def backfill_coverage(cursor, record, digest, version):
     return medication_id, f"coverage checked ({len(rows)} sections; existing rows preserved)"
 
 
-def main():
+LOCAL_HOST = "127.0.0.1"
+REMOTE_REQUIRED = ("DB_HOST", "DB_NAME", "DB_USERNAME", "DB_PASSWORD", "DB_SSL_CA")
+
+
+class ConfigurationError(ValueError):
+    """Target configuration problem. Messages name variables, never their values."""
+
+
+def connection_settings(remote, environ):
+    """Connector arguments for the selected target. Local behaviour is unchanged."""
+    if not remote:
+        return {"host": LOCAL_HOST, "port": int(environ.get("DB_PORT", "3307")),
+                "user": environ.get("DB_USERNAME", "pharmassist"), "password": environ.get("DB_PASSWORD"),
+                "database": environ.get("DB_NAME", "pharmassist"), "charset": "utf8mb4"}
+    missing = [name for name in REMOTE_REQUIRED if not (environ.get(name) or "").strip()]
+    if missing:
+        raise ConfigurationError("--remote requires " + ", ".join(missing))
+    host = environ["DB_HOST"].strip()
+    if host.casefold() in ("localhost", "127.0.0.1", "::1"):
+        raise ConfigurationError("--remote needs a non-loopback DB_HOST; omit --remote for local MySQL")
+    ca = Path(environ["DB_SSL_CA"])
+    if not ca.is_file():
+        raise ConfigurationError("DB_SSL_CA must name a readable CA certificate file")
+    try:
+        port = int(environ.get("DB_PORT", "3306"))
+    except ValueError:
+        raise ConfigurationError("DB_PORT must be a number") from None
+    return {"host": host, "port": port, "user": environ["DB_USERNAME"], "password": environ["DB_PASSWORD"],
+            "database": environ["DB_NAME"].strip(), "charset": "utf8mb4",
+            "ssl_disabled": False, "ssl_ca": str(ca), "ssl_verify_cert": True, "ssl_verify_identity": True,
+            "tls_versions": ["TLSv1.2", "TLSv1.3"]}
+
+
+def target_label(settings):
+    return f"{settings['database']} on {settings['host']}:{settings['port']}"
+
+
+def batch_conflicts(records):
+    """Reject a batch that carries one sample ID or product name more than once."""
+    errors = []
+    for key, label in ((lambda r: r["sample_id"], "sample_id"), (lambda r: r["product_name"], "product_name")):
+        seen = {}
+        for path, record, _ in records:
+            value = key(record)
+            if value in seen:
+                errors.append(f"{path.name}: {label} {value!r} also appears in {seen[value]}")
+            else:
+                seen[value] = path.name
+    return errors
+
+
+def main(argv=None, environ=None, connect=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("samples", nargs="+", type=Path)
     parser.add_argument("--dataset-version", default="scrum-119")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--backfill-coverage", action="store_true",
                         help="Add missing coverage rows for previously imported samples (requires Flyway V3)")
-    args = parser.parse_args()
+    parser.add_argument("--remote", action="store_true",
+                        help="Use the remote target from DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD, DB_SSL_CA")
+    parser.add_argument("--confirm-target", metavar="DB_NAME@DB_HOST",
+                        help="Required with --remote outside dry-run; must match the configured target")
+    args = parser.parse_args(argv)
+    environ = os.environ if environ is None else environ
+    try:
+        settings = connection_settings(args.remote, environ)
+    except ConfigurationError as error:
+        parser.error(str(error))
     if not 1 <= len(args.dataset_version.strip()) <= 20:
         parser.error("--dataset-version must be 1 to 20 characters")
 
@@ -299,21 +373,26 @@ def main():
         except (OSError, ValueError) as error:
             failed = True
             print(f"{path.name}: {error}", file=sys.stderr)
+    for error in batch_conflicts(records):
+        failed = True
+        print(error, file=sys.stderr)
+    if args.dry_run and args.remote:
+        print(f"remote target configured with verified TLS: {target_label(settings)} (no connection made)")
     if failed or args.dry_run:
         return int(failed)
-    if not os.environ.get("DB_PASSWORD"):
+    if not settings["password"]:
         parser.error("DB_PASSWORD must be set")
+    if args.remote and args.confirm_target != f"{settings['database']}@{settings['host']}":
+        parser.error("--remote writes need --confirm-target DB_NAME@DB_HOST matching the configured target")
 
     import mysql.connector
+
+    connect = connect or mysql.connector.connect
 
     write_record = backfill_coverage if args.backfill_coverage else import_record
 
     try:
-        with mysql.connector.connect(host="127.0.0.1", port=int(os.getenv("DB_PORT", "3307")),
-                                     user=os.getenv("DB_USERNAME", "pharmassist"),
-                                     password=os.environ["DB_PASSWORD"],
-                                     database=os.getenv("DB_NAME", "pharmassist"),
-                                     charset="utf8mb4") as connection:
+        with connect(**settings) as connection:
             with connection.cursor() as cursor:
                 cursor.execute("SELECT 1 FROM sample_medication_import LIMIT 0")
                 cursor.fetchall()
