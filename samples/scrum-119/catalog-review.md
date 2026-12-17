@@ -38,4 +38,7 @@ S08 için resmî KÜB sayfa 1, bölüm 1–3 ve KT sayfa 1 ürün adında, film 
 - [S08 KÜB](https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN875MG_25_12_2024.pdf#page=15)
 - [S08 KT](https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN825_25_12_2024.pdf#page=1)
 
-S07 için kayıtlı 500 mg varyantına ait iki bağlantının içeriği bu oturumda alınamadı. İnceleyen kişi TİTCK listesinden S07 KÜB ve KT bağlantılarını yeniden doğrulamalı. S08 bileşimi S07 kaydına taşınmadı.
+S07 için kayıtlı adreslerin içeriği ilk denemede alınamadı. TİTCK arama dizini aynı belge yollarını kurumun www adresinde döndürdü. KÜB sayfa 1 ve KT sayfa 1, 500 mg/125 mg gücü ve film kaplı tablet formunda uyumlu. KÜB sayfa 16 bölüm 6.1 kaplama bileşeninde dimetikon 500 yazarken KT sayfa 1 genel adı kullanıyor. Ayrıca KÜB bölüm 2, S07 ve S08 için sodyum nişasta glikolat miktarını farklı bildiriyor. İncelemede bu ürün farkları ve kaynak terminolojisi korunmalı. www adresindeki dosyaların kayıtlı SHA-256 özetleriyle eşleşmesi ve bağımsız onay bekliyor.
+
+- [S07 KÜB](https://www.titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN500_25_12_2024.pdf#page=16)
+- [S07 KT](https://www.titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN500_25_12_2024.pdf#page=1)
