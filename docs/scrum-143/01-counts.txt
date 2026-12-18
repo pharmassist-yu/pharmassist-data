@@ -1,0 +1,85 @@
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.09 sec)
+
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.10 sec)
+
+mysql> source /tmp/scrum-143/01-counts.sql
+Query OK, 0 rows affected (0.12 sec)
+
+Query OK, 0 rows affected (0.12 sec)
+
++--------------------+
+| dataset_version_id |
++--------------------+
+|                  1 |
++--------------------+
+1 row in set (0.10 sec)
+
++--------------+------------------+-----------------+
+| sample_count | distinct_samples | linked_products |
++--------------+------------------+-----------------+
+|           20 |               20 |              20 |
++--------------+------------------+-----------------+
+1 row in set (0.13 sec)
+
++----------+----------------+
+| products | distinct_names |
++----------+----------------+
+|       20 |             20 |
++----------+----------------+
+1 row in set (0.11 sec)
+
++-------------------+-------+
+| validation_status | total |
++-------------------+-------+
+| DRAFT             |    20 |
++-------------------+-------+
+1 row in set (0.08 sec)
+
++---------------+-----------------+--------------------+
+| document_type | reference_count | distinct_documents |
++---------------+-----------------+--------------------+
+| SMPC_KUB      |              20 |                 20 |
+| PIL_KT        |              20 |                 20 |
++---------------+-----------------+--------------------+
+2 rows in set (0.13 sec)
+
++---------------+
+| coverage_rows |
++---------------+
+|            60 |
++---------------+
+1 row in set (0.15 sec)
+
++----------------+
+| review_records |
++----------------+
+|             20 |
++----------------+
+1 row in set (0.13 sec)
+
++---------------------+-------+
+| verification_status | total |
++---------------------+-------+
+| VERIFIED            |    29 |
++---------------------+-------+
+1 row in set (0.12 sec)
+
+Empty set (0.21 sec)
+
+Empty set (0.15 sec)
+
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> notee

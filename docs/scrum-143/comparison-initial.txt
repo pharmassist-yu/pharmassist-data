@@ -1,0 +1,6 @@
+Expected records: {'product': 20, 'source': 40, 'ingredient': 29, 'route': 20, 'coverage': 60, 'review': 20}
+Compared records: 189
+Discrepancies: 3
+('product', 'S16', '') form: expected Film kaplı tablet, got Film Kaplı Tablet
+('ingredient', 'S11', 'ibuprofen'): unexpected row
+('ingredient', 'S11', 'i̇buprofen'): missing row

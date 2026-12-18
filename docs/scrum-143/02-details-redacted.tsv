@@ -1,0 +1,195 @@
+sample_id	payload_sha256	product_name	form	is_combination	validation_status	name_status	form_status	route_status	last_review_date
+S01	d775f3bdb79a056793993defe7f74a71c804025150a33d4a8b72a50ca9b51c0d	PAROL 500 mg tablet	Tablet	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S02	1c6969b864a51129f1b9adcf02bbf0f8f7c6999caab6e6bf311930dcaa750a41	PAROL 120 mg / 5 mL Oral Süspansiyon	Süspansiyon	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S03	fad8f1006b09ebbe4100aeffa424859d580d3e8ba2a9b42f7e170d824c10132b	PAROL PLUS 250 mg/150 mg/50 mg Tablet	Tablet	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S04	aabe456254704e17ae67c6f201b2c7f716a339acce1d889ff22708891f2e1eb1	PAROL-K 500 mg/10 mg Tablet	Tablet	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S05	94974c2b4e8ea1b2c9837b2ad38176437f0f0d3c50a5f983b61d4971e9bfa8f7	PAROL® 200 mg Supozituvar	supozituvar	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S07	a7712a9ae89f8a81f8d1b19615cd0ec7d5053bca918efefb2af7e827fc2d786a	AUGMENTİN 500 mg/125 mg film kaplı tablet	Film Kaplı Tablet	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S08	4d57c9bfa5331c56e413fa17fdb519b7e589e707dbb1e22edb628f25f771b92e	AUGMENTİN 875 mg/ 125 mg film kaplı tablet	Film Kaplı Tablet	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S09	030ea20e7d1e5c60e6c9f5426a6e5aa9f1a8f67c4290fa50a9f41f7906abacd6	AUGMENTİN-BID 400 mg+57 mg/5 ml fort oral süspansiyon hazırlamak için kuru toz	Süspansiyon hazırlamak için kuru toz	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S10	b2ab34950d07d77188bd3cc3ae7adf191819a21e8b757312961aa1e1f4c73c4a	PEDİFEN® 100 mg /5 ml pediatrik şurup	Süspansiyon	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S11	4117c39a55c308c16b3e229c18d4862982710dc6c2f6901faa9fefec1bdc3f73	PEDİFEN COLD&FLU 100 mg + 15 mg + 1 mg/5 mL şurup	Şurup	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S13	75c8f2ec5fb5bca2c6b466bf9eeeb378ca6fb4fc13eab8806acb42b6218e9574	ABILIFY 5 mg tablet	Tablet	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S14	3174c0d3d3b61e1c3e5201d19eda2cf9b2188c08ffa20a5f819b9a4e350e9e71	ABILIFY 10 mg tablet	Tablet	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S15	2dac6ef62761ce43c33c32d50ea2f05dd774d4467348b1191d8e8c50d1e3539a	ABILIFY 1 mg/ml oral çözelti	Oral çözelti	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S16	28e4a204c2902696cd4957e18bc8819888caf59754a66ea64ffbc533ced6e2a5	KLACİD® 500 mg film kaplı tablet	Film Kaplı Tablet	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S17	015f92fe8ead120c1acb3999e4b60e193e710b85dbca88a4931421dbfca20f83	LANSOR 30 mg mikropellet kapsül	Mikropellet kapsül	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S18	b6d4a96b31e0b70e5f076442fff1b929dde7fc446ceee4c37220a3641e42889c	TRAVAZOL %1+%0,1 krem	Krem	1	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S19	96c1cbe1cc482c4427f3b537d9b1dfe48621e2fa06ab016d82a2419c97eb50cd	VOLTAREN EMULGEL FORTE %2,32 jel	Jel	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S20	a1b14f01373be9131fe2ab2c0b9432360e750ec6d763e83aef3a4b48e5a18829	OTRIVINE doz ayarlı 1mg/mL burun spreyi, çözelti	Doz ayarlı burun spreyi	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S21	15adf3d7446b4d72a55130f2e4a9fc92b8c4bcae7bca029eabfc28003a663854	ZYRTEC® 10 mg/ml oral damla	Oral damla	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+S22	8a171956fa42f21f67f1c9e04803cde4f021ded41aa3ef1246ecc6818d913b78	REFRESH TEARS % 0.5 göz damlası, çözelti	Oftalmik çözelti	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+sample_id	document_type	title	url	document_version_date	access_date	last_review_date	file_sha256	is_primary
+S01	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf	2020-02-11	2026-12-04	2026-12-04	11bd44b901095994bec73f28f103a4bbe8318d9002dc406ed4a663826b8d0576	1
+S01	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf	2020-02-11	2026-12-04	2026-12-04	10cc700be3d980b513b5be570c1266b4dc0513e9e30a8ff3f20d4a460e0183d4	0
+S02	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLSSP_16_07_2026.pdf	2026-07-02	2026-12-05	2026-12-05	826196ac55f45a9f765a817e3b88e980d45faf296804b664989387256e58dbed	1
+S02	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLSSP_16_07_2026.pdf	2026-07-02	2026-12-05	2026-12-05	284eda2e663be84dd378bbe3addcbc48daac6f2c687dc09a3398a916daa1d0a3	0
+S03	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBPAROLPLUSTB_000c47f6-e368-4446-95d6-340cf8fbdfe4.pdf	2026-09-04	2026-12-05	2026-12-05	05f984d4d2b4c0047737e13e5f49adc38cb5269a32d32780b31f3bddf3b7553b	1
+S03	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTPAROLPLUSTB_18fbf98b-f02f-457d-814f-71f25acc5f4a.pdf	2026-09-04	2026-12-05	2026-12-05	25c0c451a437dd4e91f5e922e4e6e4a30407ece6768a64b16da94eda72554664	0
+S04	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/ek41311kubtemiz_15_04_2026.pdf	2026-03-30	2026-12-05	2026-12-07	b68a05af91a10f5e1f6556c010074264fba5d5a4034ed41d542d4d6f4a83ffed	1
+S04	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/ek61312kttemiz_15_04_2026.pdf	2026-03-30	2026-12-05	2026-12-07	bfe3a3db10657ea46de2297d990112f459b028edf3eea5fe8dd8933c563d7531	0
+S05	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/EkEk41311kubtemizkopya_05_06_2026.pdf	2026-06-04	2026-12-05	2026-12-07	fb48912672261414455678f4a59e3089f3ba2c11e2987b7c254cc5a62e16832f	1
+S05	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/EkEk61312kttemizkopya_05_06_2026.pdf	2026-06-04	2026-12-05	2026-12-07	6a83eeb7fb1e98fc106592923983a2c1237b68842ee9f0bc8c9ac636a4086dc8	0
+S07	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN500_25_12_2024.pdf	2024-12-24	2026-12-05	2026-12-05	e709f59cc80ee307d0a41f76e9055d8875aee6dc1a81c6e0225ffb885a72385a	1
+S07	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN500_25_12_2024.pdf	2024-12-24	2026-12-05	2026-12-05	ee07e66c2635693208dac1e0e26d929e712163c55544faeb45be75605d923ae2	0
+S08	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN875MG_25_12_2024.pdf	2024-12-24	2026-12-05	2026-12-05	90e98f6cbb47c677e1801cfb568e5bde5f786f684f0b95cdf3ba0a367f18e541	1
+S08	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKTAUGMENTN825_25_12_2024.pdf	2024-12-24	2026-12-05	2026-12-05	574cbef3dc6508ea8e13e14d699edc715fdeb25e6ac4f5cd75e259d796cd5108	0
+S09	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/uygunkbaugmentin400_68d20754-b6e8-4de2-acdc-0f5ba9c6da6c.pdf	2023-09-27	2026-12-05	2026-12-07	71159a51d2392b42bda12d4bd4e68f3e40f8ba881172f820470abc672b6564dd	1
+S09	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/uygunktaugmentin400_0118cfe3-994f-4e7b-909f-879de6196db8.pdf	2023-09-27	2026-12-05	2026-12-07	650510a2eff57c477eecf5b612839b92df7b09f9aa30638901ce73654ad4d65d	0
+S10	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/PEDFEN100mg5mlpediatrikurupKB_20e260f1-e32c-49c4-a911-ae914a483705.pdf	2022-08-29	2026-12-07	2026-12-07	9111b1c3d6c726bf64285fd92ac52cf74349cbe56c804faeda3bbf52691f5a4b	1
+S10	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/PEDFEN100mg5mlpediatrikurupKTATABAYKOCAEL_278bba60-8628-4df1-8380-4b960271fcc2.pdf	2022-08-29	2026-12-07	2026-12-07	2433a0d4177685da61d9b68f6d7fb12c4370af4b7c1ffe103f3ce1df4dfb10d0	0
+S11	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/UYGUNKBPEDFEN_12_08_2025.pdf	2025-08-12	2026-12-07	2026-12-07	2f9c5691e77b28e8596f6343385f55f02751924af90897313e7b4ef7e34f0f2a	1
+S11	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/UYGUNKTPEDFEN_12_08_2025.pdf	2025-08-12	2026-12-07	2026-12-07	05e3af87f022f64de8a137e855a3db4c264a7e604ad9217715ca5b1a108f4850	0
+S13	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFY5MGTB_26a827fc-3c54-4d6d-a2c4-330f77291c92.pdf	2026-11-15	2026-12-07	2026-12-07	432a10a000a87a4f2e1ca066f64e658ecdebe07847525d1d196a01f27ba320a1	1
+S13	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFY5MGTB_297ece00-f3bd-43f0-8117-d7ac25c0cf44.pdf	2026-11-15	2026-12-07	2026-12-07	0423988a7d82ae579e5dc31358e86f463162ecec2c80169860b02d7ec23d66f2	0
+S14	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFY10MGTB_b0b9138f-93ac-44f1-9b2a-f2b250cbad9c.pdf	2026-11-15	2026-12-07	2026-12-07	e76c003595489bd11437e259a8bce444efa214c98d619beb07d5bddbed45d661	1
+S14	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFY10MGTB_aa0d4ad6-9043-4149-88de-da4c032e7f15.pdf	2026-11-15	2026-12-07	2026-12-07	dc0dfbc0c6a0c92fd2e0fec117790f4c610175279a5b06a323b37ccd56ba7118	0
+S15	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKBABLFYZ_830151ba-006b-48f7-979e-594ab908ad24.pdf	2026-11-15	2026-12-07	2026-12-07	eaa8ef0202df67af8b952675f4a1211d00080e2ad283c6a2bdb64a6cced53357	1
+S15	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/TTCKOnaylKTABLFYZ_74f79e21-7dcb-4961-9d9a-b4705eb9fce5.pdf	2026-11-15	2026-12-07	2026-12-07	3e8f928b91fc375287182b41eb99206d82ce51c08ab1418ab809a9caa190bde2	0
+S16	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/Ekkub_70dac4f9-6082-4669-b8f9-823d6db814fe.pdf	2026-11-19	2026-12-07	2026-12-07	8879473d16326231e184a0fea9eab7a2e4da290e0a2e43b7986ef67e78e2d7e7	1
+S16	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/Ekkt_08fb97af-efa3-4b40-be42-e2feca485144.pdf	2026-11-19	2026-12-07	2026-12-07	fff700a91b71c1375d193ac27b1d5c18868bf8bb09ea9cef43edfcecf287de65	0
+S17	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/TTCKOnaylKBLANSOR30MG_4f756b96-3fd9-4639-90ac-b26107ba89c8.pdf	2022-01-24	2026-12-07	2026-12-07	8704ba0fd864dbec010b77faef5a732a14f663398cff7fc5797bab492e0fa386	1
+S17	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/TTCKOnaylKTLANSOR30MG_47faa2fd-0ca4-412a-a561-654be268a213.pdf	2022-01-24	2026-12-07	2026-12-07	2bde2f3c9f8d9223d011ebb0dbab1a70120b23fd575507c093db3bf997d9d552	0
+S18	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/kub.pdf_e9bb61d4-a10b-4a36-b0cd-156abaaef41f.pdf	2020-01-14	2026-12-07	2026-12-07	5f6296868b75ead9fe9613854296e78e307b40d9c4784db189b5c506e75a75dc	1
+S18	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/kt.pdf_b71ce357-6ee3-4270-ba3f-e30790000bf7.pdf	2020-01-14	2026-12-07	2026-12-07	a6759c83b70f83e84b898be534f20d1b6baba55d8a582ae782d448fa5c80d299	0
+S19	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/kb_0d772a07-7e4b-495f-944f-2723d1fb7a58.pdf	2023-11-05	2026-12-07	2026-12-07	5e511744f074249e46b3a0d545580f6afcc727a399e8d5183b0cf1a78ac65397	1
+S19	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/kt_460eb01f-43da-4260-ab2b-34d4a61efa8f.pdf	2023-11-05	2026-12-07	2026-12-07	033fb8ecc420aac8c2ed7f0b5c44c7d4afc82da92d7c39d8d93a8771f7d46798	0
+S20	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/OTRIVINEdozayarl1mgmlburunspreyizeltiKUB_05_12_2024.pdf	2024-12-05	2026-12-07	2026-12-07	493ddc0053322f4177e8f80290c356bda19938abdff4929a97853f5828e2f63d	1
+S20	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/OTRIVINEdozayarl1mgmlburunspreyizeltiKT_05_12_2024.pdf	2024-12-05	2026-12-07	2026-12-07	579729ffa2d7c781f12565a2f9900aafceab6335e7bc318ce997b464bd096ecc	0
+S21	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/ZYRTECoraldamlaKB_969515b9-71d7-4763-a052-7882230a628f.pdf	2023-05-05	2026-12-07	2026-12-07	846a46105197936e2d48f28d5ee7948dd05bbeecd87e0d89d06ad1e41e7e7788	1
+S21	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2023/kubKtAttachments/ZYRTECoraldamlaKT_31ebbd6d-0507-40ce-a4da-aa9f7aac2ff9.pdf	2023-05-05	2026-12-07	2026-12-07	2e0ed8bf68ca9a037a3f34a614ba0e994c56a436cec8cebc64d61e4a16a98310	0
+S22	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/e529b60e-4aa5-457a-b1e9-e84948e7a9f5.pdf	2019-01-04	2026-12-07	2026-12-07	dccc494da8001a42bfe7ac8d637536bf81b0109395c1a73e1a48d98f4fc88035	1
+S22	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/7c6a041a-3620-40a7-9029-d79a9a85c065.pdf	2019-01-04	2026-12-07	2026-12-07	e2335a65138b10a243fec5724b90260284d53fa8d950652096437a1151724ab9	0
+sample_id	standard_name	strength_value	strength_unit	per_value	per_unit	concentration_basis	normalized_strength	strength_basis_ingredient	strength_text_source	verification_status	source_section
+S01	parasetamol	500.000000	mg	1.000000	tablet	PER_UNIT_DOSE	500.000000000	NULL	500 mg parasetamol	VERIFIED	KÜB 2
+S02	parasetamol	120.000000	mg	5.000000	mL	PER_VOLUME	24.000000000	NULL	120 mg parasetamol içerir.	VERIFIED	KÜB 2
+S03	kafein	50.000000	mg	1.000000	tablet	PER_UNIT_DOSE	50.000000000	NULL	50 mg kafein	VERIFIED	KÜB 2
+S03	parasetamol	250.000000	mg	1.000000	tablet	PER_UNIT_DOSE	250.000000000	NULL	250 mg parasetamol	VERIFIED	KÜB 2
+S03	propifenazon	150.000000	mg	1.000000	tablet	PER_UNIT_DOSE	150.000000000	NULL	150 mg propifenazon	VERIFIED	KÜB 2
+S04	kodein fosfat	10.000000	mg	1.000000	tablet	PER_UNIT_DOSE	10.000000000	NULL	Kodein fosfat 10 mg (10 mg kodein fosfata eşdeğer 10,226 mg kodein fosfat hemihidrat içerir)	VERIFIED	KÜB 2
+S04	parasetamol	500.000000	mg	1.000000	tablet	PER_UNIT_DOSE	500.000000000	NULL	Parasetamol 500 mg	VERIFIED	KÜB 2
+S05	parasetamol	200.000000	mg	1.000000	suppository	PER_UNIT_DOSE	200.000000000	NULL	Parasetamol 200 mg	VERIFIED	KÜB 2
+S07	amoksisilin	500.000000	mg	1.000000	tablet	PER_UNIT_DOSE	500.000000000	NULL	Amoksisilin (INN). ................................500 mg (573,96 mg amoksisilin trihidrat)	VERIFIED	KÜB 2
+S07	klavulanik asit	125.000000	mg	1.000000	tablet	PER_UNIT_DOSE	125.000000000	NULL	Klavulanik asit (INN). ......................... 125 mg (148,91 mg potasyum klavulanat*)	VERIFIED	KÜB 2
+S08	amoksisilin	875.000000	mg	1.000000	tablet	PER_UNIT_DOSE	875.000000000	NULL	Amoksisilin (INN)............................... 875 mg (1004,43 mg amoksisilin trihidrat)	VERIFIED	KÜB 2
+S08	klavulanik asit	125.000000	mg	1.000000	tablet	PER_UNIT_DOSE	125.000000000	NULL	Klavulanik asit (INN) .......................... 125 mg (148,91 mg potasyum klavulanat*)	VERIFIED	KÜB 2
+S09	amoksisilin	400.000000	mg	5.000000	mL	PER_VOLUME	80.000000000	NULL	Amoksisilin (459,17 mg amoksisilin trihidrat olarak) ................................ 400 mg	VERIFIED	KÜB 2
+S09	klavulanik asit	57.000000	mg	5.000000	mL	PER_VOLUME	11.400000000	NULL	*Klavulanik asit (67,90 mg potasyum klavulanat olarak). ........................... 57 mg	VERIFIED	KÜB 2
+S10	ibuprofen	100.000000	mg	5.000000	mL	PER_VOLUME	20.000000000	NULL	100 mg ibuprofen içerir.	VERIFIED	KÜB 2
+S11	ibuprofen	100.000000	mg	5.000000	mL	PER_VOLUME	20.000000000	NULL	100 mg	VERIFIED	KÜB 2
+S11	klorfeniramin maleat	1.000000	mg	5.000000	mL	PER_VOLUME	0.200000000	NULL	1 mg	VERIFIED	KÜB 2
+S11	psödoefedrin hidroklorür	15.000000	mg	5.000000	mL	PER_VOLUME	3.000000000	NULL	15 mg	VERIFIED	KÜB 2
+S13	aripiprazol	5.000000	mg	1.000000	tablet	PER_UNIT_DOSE	5.000000000	NULL	Aripiprazol 5 mg	VERIFIED	KÜB 2
+S14	aripiprazol	10.000000	mg	1.000000	tablet	PER_UNIT_DOSE	10.000000000	NULL	Aripiprazol 10 mg	VERIFIED	KÜB 2
+S15	aripiprazol	1.000000	mg	1.000000	mL	PER_VOLUME	1.000000000	NULL	Her ml’de 1 mg aripiprazol içerir.	VERIFIED	KÜB 2
+S16	klaritromisin	500.000000	mg	1.000000	tablet	PER_UNIT_DOSE	500.000000000	NULL	Klaritromisin 500 mg	VERIFIED	KÜB 2
+S17	lansoprazol	30.000000	mg	1.000000	capsule	PER_UNIT_DOSE	30.000000000	NULL	Lansoprazol 30.00 mg	VERIFIED	KÜB 2
+S18	diflukortolon valerat	1.000000	mg	1.000000	g	PER_MASS	0.001000000	NULL	1 g TRAVAZOL, 10 mg izokonazol nitrat ve 1 mg diflukortolon valerat içerir.	VERIFIED	KÜB 2
+S18	i̇zokonazol nitrat	10.000000	mg	1.000000	g	PER_MASS	0.010000000	NULL	1 g TRAVAZOL, 10 mg izokonazol nitrat ve 1 mg diflukortolon valerat içerir.	VERIFIED	KÜB 2
+S19	diklofenak dietilamin	23.200000	mg	1.000000	g	PER_MASS	0.023200000	NULL	Diklofenak dietilamin 23,2 mg (20 mg diklofenak sodyuma eşdeğer)	VERIFIED	KÜB 2
+S20	ksilometazolin hidroklorür	1.000000	mg	1.000000	mL	PER_VOLUME	1.000000000	NULL	Etkin madde: Her 1 mL çözelti 1 mg ksilometazolin hidroklorür içerir.	VERIFIED	KÜB 2
+S21	setirizin dihidroklorür	10.000000	mg	1.000000	mL	PER_VOLUME	10.000000000	NULL	Setirizin dihidroklorür ....................................... 10 mg	VERIFIED	KÜB 2
+S22	sodyum karboksimetilselüloz	5.000000	mg	1.000000	mL	PER_VOLUME	5.000000000	NULL	Etkin madde: Her ml’de 5 mg sodyum karboksimetilselüloz içerir.	VERIFIED	KÜB 2
+sample_id	route	source_section
+S01	ORAL	KÜB 4.2
+S02	ORAL	KÜB 4.2
+S03	ORAL	KÜB 4.2
+S04	ORAL	KÜB 4.2 Uygulama şekli
+S05	RECTAL	KÜB 4.2 Uygulama şekli
+S07	ORAL	KÜB 4.2
+S08	ORAL	KÜB 4.2
+S09	ORAL	KÜB 4.2 Uygulama şekli
+S10	ORAL	KÜB 4.2
+S11	ORAL	KÜB 4.2
+S13	ORAL	KÜB 4.2
+S14	ORAL	KÜB 4.2
+S15	ORAL	KÜB 4.2
+S16	ORAL	KÜB 4.2
+S17	ORAL	KÜB 4.2
+S18	TOPICAL	KÜB 4.2
+S19	TOPICAL	KÜB 4.2
+S20	NASAL	KÜB 4.2
+S21	ORAL	KÜB 4.2
+S22	OPHTHALMIC	KÜB 4.2
+sample_id	section	coverage_status	document_type	source_section
+S01	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S01	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S01	PREGNANCY_LACTATION	EXTRACTED_UNVERIFIED	SMPC_KUB	KÜB 4.6
+S02	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S02	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S02	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S03	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S03	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S03	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S04	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S04	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S04	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S05	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S05	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S05	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S07	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S07	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S07	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S08	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S08	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S08	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S09	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S09	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S09	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S10	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S10	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S10	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S11	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S11	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S11	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S13	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S13	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S13	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S14	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S14	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S14	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S15	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S15	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S15	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S16	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S16	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S16	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S17	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S17	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S17	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S18	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S18	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S18	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S19	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S19	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S19	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S20	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S20	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S20	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S21	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S21	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S21	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+S22	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S22	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S22	PREGNANCY_LACTATION	NOT_EXTRACTED	SMPC_KUB	KÜB 4.6
+sample_id	review_date	outcome	checked_fields	reviewer_present
+S01	2026-12-04	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S02	2026-12-05	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S03	2026-12-05	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S04	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S05	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S07	2026-12-05	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S08	2026-12-05	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S09	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S10	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S11	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S13	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S14	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S15	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S16	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S17	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S18	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S19	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S20	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S21	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
+S22	2026-12-07	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
