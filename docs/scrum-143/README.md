@@ -75,6 +75,28 @@ all 189 rows matched the checked reference fields.
 The original differences remain documented.
 No corrections were applied to staging.
 
+### Open source approval-date findings from SCRUM-144
+
+| Sample ID | Recorded KUB approval date | Finding | Status |
+|---|---|---|---|
+| S01 (PAROL) | 2020-02-11 | Official approval date not independently confirmed | OPEN |
+| S07 (AUGMENTIN) | 2024-12-24 | Source filename contains 25_12_2024; SCRUM-144 discrepancy D-01 | OPEN |
+| S18 (TRAVAZOL) | 2020-01-14 | Official approval date not independently confirmed | OPEN |
+
+The staged dates match the SCRUM-119 records. This confirms
+import consistency, not independent approval-date accuracy.
+
+SCRUM-144 reported matching source document hashes. The S01
+KUB hash was also independently reproduced during this audit.
+
+The filename alone is insufficient to establish an official
+approval date. These findings remain open and require source
+metadata confirmation. No source dates or review decisions
+were modified.
+
+Reference: [SCRUM-144 independent review record](../../fixtures/scrum-144/review-record.md)
+and [SCRUM-144 Jira issue](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-144).
+
 ## 5. Repeat-import evidence
 
 The SCRUM-127 evidence reported zero tracked products before
@@ -162,6 +184,6 @@ SCRUM-90 must not be considered complete solely on this sample.
 ## Conclusion
 
 The SCRUM-119 staging sample passed the scoped reconciliation
-checks, with two documented label-normalization observations.
+checks, with two documented label-normalization observations and three open source approval-date findings.
 The results support use of this sample in the integrated
 demonstration, subject to its documented limitations.
