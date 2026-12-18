@@ -1,0 +1,15 @@
+sample_id	payload_sha256	product_name	form	is_combination	validation_status	name_status	form_status	route_status	last_review_date
+S01	d775f3bdb79a056793993defe7f74a71c804025150a33d4a8b72a50ca9b51c0d	PAROL 500 mg tablet	Tablet	0	DRAFT	VERIFIED	VERIFIED	VERIFIED	NULL
+sample_id	document_type	title	url	document_version_date	access_date	last_review_date	file_sha256	is_primary
+S01	SMPC_KUB	KISA ÜRÜN BİLGİSİ	https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf	2020-02-11	2026-12-04	2026-12-04	11bd44b901095994bec73f28f103a4bbe8318d9002dc406ed4a663826b8d0576	1
+S01	PIL_KT	KULLANMA TALİMATI	https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20KT%20PAROL%20500%20MG%20TB.pdf_7ba04d1d-47e3-4e69-9fbc-440eff063819.pdf	2020-02-11	2026-12-04	2026-12-04	10cc700be3d980b513b5be570c1266b4dc0513e9e30a8ff3f20d4a460e0183d4	0
+sample_id	standard_name	strength_value	strength_unit	per_value	per_unit	concentration_basis	normalized_strength	strength_basis_ingredient	strength_text_source	verification_status	source_section
+S01	parasetamol	500.000000	mg	1.000000	tablet	PER_UNIT_DOSE	500.000000000	NULL	500 mg parasetamol	VERIFIED	KÜB 2
+sample_id	route	source_section
+S01	ORAL	KÜB 4.2
+sample_id	section	coverage_status	document_type	source_section
+S01	CONTRAINDICATIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.3
+S01	INTERACTIONS	NOT_EXTRACTED	SMPC_KUB	KÜB 4.5
+S01	PREGNANCY_LACTATION	EXTRACTED_UNVERIFIED	SMPC_KUB	KÜB 4.6
+sample_id	review_date	outcome	checked_fields	reviewer_present
+S01	2026-12-04	APPROVED	["product_name", "active_ingredients", "pharmaceutical_form", "routes"]	1
