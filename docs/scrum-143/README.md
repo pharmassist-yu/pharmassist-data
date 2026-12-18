@@ -187,3 +187,34 @@ The SCRUM-119 staging sample passed the scoped reconciliation
 checks, with two documented label-normalization observations and three open source approval-date findings.
 The results support use of this sample in the integrated
 demonstration, subject to its documented limitations.
+
+## 10. Reproducing the comparison
+
+Payload SHA-256 hashes depend on the original JSON bytes.
+Windows CRLF conversion can change these hashes without
+changing the logical JSON content.
+
+Use an LF checkout or extract the original committed files
+directly from Git.
+
+### Windows (PowerShell)
+
+    $tmp = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+    New-Item -ItemType Directory -Path $tmp | Out-Null
+    git archive --format=zip --output="$tmp/audit.zip" HEAD samples/scrum-119 docs/scrum-143
+    Expand-Archive "$tmp/audit.zip" -DestinationPath "$tmp/audit"
+    Push-Location "$tmp/audit"
+    python docs/scrum-143/compare.py docs/scrum-143/02-details-redacted.tsv --normalize-labels
+    Pop-Location
+
+### macOS / Linux
+
+    tmp=$(mktemp -d)
+    git archive --format=zip --output="$tmp/audit.zip" HEAD samples/scrum-119 docs/scrum-143
+    unzip -q "$tmp/audit.zip" -d "$tmp/audit"
+    (cd "$tmp/audit" && python3 docs/scrum-143/compare.py docs/scrum-143/02-details-redacted.tsv --normalize-labels)
+
+Expected result: 189 compared records, 0 discrepancies.
+
+Do not modify stored hashes or rerun the staging importer
+to resolve checkout-related hash differences.
