@@ -201,7 +201,7 @@ directly from Git.
 
     $tmp = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
     New-Item -ItemType Directory -Path $tmp | Out-Null
-    git archive --format=zip --output="$tmp/audit.zip" HEAD samples/scrum-119 docs/scrum-143
+    git -c core.autocrlf=false archive --format=zip --output="$tmp/audit.zip" HEAD samples/scrum-119 docs/scrum-143
     Expand-Archive "$tmp/audit.zip" -DestinationPath "$tmp/audit"
     Push-Location "$tmp/audit"
     python docs/scrum-143/compare.py docs/scrum-143/02-details-redacted.tsv --normalize-labels
