@@ -1,7 +1,7 @@
 {
   "issue": "SCRUM-144",
   "fixture_version": "1.0.0",
-  "review_status": "PENDING_REVIEW",
+  "review_status": "APPROVED",
   "dataset": {
     "version": "scrum-119",
     "source_commit": "d96cc47bb8f34c14de01fee48b8e5a5eed239338",
@@ -24,7 +24,7 @@
     {
       "case_id": "TC-01",
       "title": "Confirmed allergy match with unavailable clinical information",
-      "case_status": "READY_FOR_REVIEW",
+      "case_status": "VERIFIED",
       "blocked_reason": null,
       "patient": {
         "fixture_id": "PATIENT-001",
@@ -96,15 +96,15 @@
         ]
       },
       "review": {
-        "status": "PENDING_REVIEW",
+        "status": "APPROVED",
         "reviewer": "Aycan Kurt",
-        "review_date": "2026-12-15"
+        "review_date": "2026-12-19"
       }
     },
     {
       "case_id": "TC-02",
       "title": "Unknown allergy history and incomplete clinical coverage",
-      "case_status": "READY_FOR_REVIEW",
+      "case_status": "VERIFIED",
       "blocked_reason": null,
       "patient": {
         "fixture_id": "PATIENT-002",
@@ -182,15 +182,15 @@
         ]
       },
       "review": {
-        "status": "PENDING_REVIEW",
+        "status": "APPROVED",
         "reviewer": "Aycan Kurt",
-        "review_date": "2026-12-15"
+        "review_date": "2026-12-19"
       }
     },
     {
       "case_id": "TC-03",
       "title": "No direct allergy match within the checked scope",
-      "case_status": "READY_FOR_REVIEW",
+      "case_status": "VERIFIED",
       "blocked_reason": null,
       "patient": {
         "fixture_id": "PATIENT-003",
@@ -259,9 +259,9 @@
         ]
       },
       "review": {
-        "status": "PENDING_REVIEW",
+        "status": "APPROVED",
         "reviewer": "Aycan Kurt",
-        "review_date": "2026-12-15"
+        "review_date": "2026-12-19"
       }
     }
   ]

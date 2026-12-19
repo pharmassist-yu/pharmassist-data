@@ -8,7 +8,7 @@
 - Fixture version: 1.0.0
 - Dataset version: scrum-119
 - Dataset source commit: d96cc47bb8f34c14de01fee48b8e5a5eed239338
-- Overall review status: PENDING_REVIEW
+- Overall review status: APPROVED
 
 Related files:
 
@@ -108,9 +108,9 @@ https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4
 
 | Case ID | Reviewer | Review date | Decision | Notes |
 |---|---|---|---|---|
-| TC-01 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. Approval-date verification completed on 2026-12-19; see Section 6.1. |
-| TC-02 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. D-01 resolved by the 2026-12-19 source metadata check; see Section 6.1. |
-| TC-03 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. Approval-date verification completed on 2026-12-19; see Section 6.1. |
+| TC-01 | Aycan Kurt | 2026-12-19 | APPROVED | Expected outcome confirmed. SHA-256 matched. Approval-date verification completed on 2026-12-19; see Section 6.1. |
+| TC-02 | Aycan Kurt | 2026-12-19 | APPROVED | Expected outcome confirmed. SHA-256 matched. D-01 resolved by the 2026-12-19 source metadata check; see Section 6.1. |
+| TC-03 | Aycan Kurt | 2026-12-19 | APPROVED | Expected outcome confirmed. SHA-256 matched. Approval-date verification completed on 2026-12-19; see Section 6.1. |
 
 ### Decision Mapping
 
@@ -173,9 +173,9 @@ For D-01, the official listing confirms 2024-12-24 despite
 the filename containing 25_12_2024. The recorded dataset
 date is correct and has been retained.
 
-The source dataset, document hashes, fixture JSON and
-independent review decisions remain unchanged.
-This follow-up is submitted for independent reviewer confirmation.
+The date-verification follow-up did not modify the source dataset,
+document hashes or fixture content. Independent reviewer Aycan Kurt
+confirmed the final approval of all three scenarios on 2026-12-19.
 
 ## 7. Preliminary Technical Verification
 
@@ -276,9 +276,10 @@ Implementation compliance will be assessed under SCRUM-145.
 
 - Independent reviewer: Aycan Kurt
 - Reviewer is also the rule developer: No
-- Review date: 2026-12-15
-- Unresolved approval-date discrepancies: None identified in the 2026-12-19 follow-up (reviewer confirmation pending)
-- Final fixture approval: PENDING_REVIEW
+- Initial review date: 2026-12-15
+- Final approval date: 2026-12-19
+- Unresolved discrepancies: None
+- Final fixture approval: APPROVED
 
 All three expected allergy assessment outcomes were independently checked against the original TİTCK KÜB documents and found correct within the defined scope.
 
@@ -286,4 +287,4 @@ All three SHA-256 hashes matched the recorded dataset values.
 
 The approval dates could not be confirmed during the original independent review on 2026-12-15. The subsequent official TİTCK listing check on 2026-12-19 confirmed all three recorded dates, as documented in Section 6.1.
 
-PR #11 was approved within the Sprint 6 scope. The approval-date follow-up is complete. Final fixture approval remains pending independent reviewer confirmation.
+PR #11 was approved within the Sprint 6 scope. The approval-date follow-up is complete. On 2026-12-19, independent reviewer Aycan Kurt approved all three scenarios. Final approval is recorded in PR #14.
