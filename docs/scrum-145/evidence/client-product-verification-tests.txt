@@ -1,0 +1,193 @@
+(node:54202) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> pharmassist-client@1.0.0 test:product-verification
+> node --experimental-strip-types --import ./tests/support/register-alias.mjs --test tests/productVerificationWorkflow.test.mjs
+
+(node:54217) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:54218) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:54218) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:54218) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kubra/Documents/PharmAssist/pharmassist-client/src/services/allergyAssessmentContract.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/kubra/Documents/PharmAssist/pharmassist-client/package.json.
+# Subtest: 1. buildProductVerificationSummary extracts 5 mandatory concepts and flags missing/unverified gaps without using dosage.commonDose
+ok 1 - 1. buildProductVerificationSummary extracts 5 mandatory concepts and flags missing/unverified gaps without using dosage.commonDose
+  ---
+  duration_ms: 1.010125
+  type: 'test'
+  ...
+# Subtest: 2. reject transitions to rejected and invokes assessment service 0 times
+ok 2 - 2. reject transitions to rejected and invokes assessment service 0 times
+  ---
+  duration_ms: 0.175958
+  type: 'test'
+  ...
+# Subtest: 3. selectProduct switch and cancel invoke assessment service 0 times
+ok 3 - 3. selectProduct switch and cancel invoke assessment service 0 times
+  ---
+  duration_ms: 0.045375
+  type: 'test'
+  ...
+# Subtest: 4. confirm sends exactly one call with selected productId and confirmed: true, and unconfirmed direct calls are blocked
+ok 4 - 4. confirm sends exactly one call with selected productId and confirmed: true, and unconfirmed direct calls are blocked
+  ---
+  duration_ms: 0.56075
+  type: 'test'
+  ...
+# Subtest: 5. switching product mid-flight aborts previous signal and discards late stale response
+ok 5 - 5. switching product mid-flight aborts previous signal and discards late stale response
+  ---
+  duration_ms: 0.161208
+  type: 'test'
+  ...
+# Subtest: 6. rejecting or cancelling mid-flight aborts request and discards late response
+ok 6 - 6. rejecting or cancelling mid-flight aborts request and discards late response
+  ---
+  duration_ms: 0.136708
+  type: 'test'
+  ...
+# Subtest: 7. account/session change or logout aborts in-flight request, clears results, and blocks cross-account visibility
+ok 7 - 7. account/session change or logout aborts in-flight request, clears results, and blocks cross-account visibility
+  ---
+  duration_ms: 0.182666
+  type: 'test'
+  ...
+# Subtest: 8. requestLimitedAllergyAssessment sends POST to S6-08 endpoint with strict body { medicationId, confirmed: true }
+ok 8 - 8. requestLimitedAllergyAssessment sends POST to S6-08 endpoint with strict body { medicationId, confirmed: true }
+  ---
+  duration_ms: 0.752416
+  type: 'test'
+  ...
+# Subtest: 9. failed request enters error state and retry increments requestSeq to reach result
+ok 9 - 9. failed request enters error state and retry increments requestSeq to reach result
+  ---
+  duration_ms: 0.230459
+  type: 'test'
+  ...
+# Subtest: 10. happy-path product switch after result clears Product A and confirms Product B cleanly
+ok 10 - 10. happy-path product switch after result clears Product A and confirms Product B cleanly
+  ---
+  duration_ms: 0.2845
+  type: 'test'
+  ...
+# Subtest: 11. double-tap confirm while assessing is idempotent and does not fire a second request
+ok 11 - 11. double-tap confirm while assessing is idempotent and does not fire a second request
+  ---
+  duration_ms: 0.055125
+  type: 'test'
+  ...
+# Subtest: 12. retryable: false errors reject retry/confirm and retry outside error phase is a no-op
+ok 12 - 12. retryable: false errors reject retry/confirm and retry outside error phase is a no-op
+  ---
+  duration_ms: 0.081084
+  type: 'test'
+  ...
+# Subtest: 13. syncAccount(null) during assessing aborts in-flight request and discards late response
+ok 13 - 13. syncAccount(null) during assessing aborts in-flight request and discards late response
+  ---
+  duration_ms: 0.047833
+  type: 'test'
+  ...
+# Subtest: 14. selectProduct with the same productId during assessing aborts in-flight request and returns to pending_confirmation
+ok 14 - 14. selectProduct with the same productId during assessing aborts in-flight request and returns to pending_confirmation
+  ---
+  duration_ms: 0.042042
+  type: 'test'
+  ...
+# Subtest: 15. COMPLETE + warnings deduplicates shared sourceId and renders complete match_found with mandatory scope & disclaimer
+ok 15 - 15. COMPLETE + warnings deduplicates shared sourceId and renders complete match_found with mandatory scope & disclaimer
+  ---
+  duration_ms: 0.250791
+  type: 'test'
+  ...
+# Subtest: 16. INCOMPLETE + warnings preserves match_found, sets isPartiallyIncomplete, and lists unavailableCheckMessages
+ok 16 - 16. INCOMPLETE + warnings preserves match_found, sets isPartiallyIncomplete, and lists unavailableCheckMessages
+  ---
+  duration_ms: 0.12375
+  type: 'test'
+  ...
+# Subtest: 17. INCOMPLETE without warnings produces incomplete outcome with honest non-reassuring copy and mandatory scope/disclaimer
+ok 17 - 17. INCOMPLETE without warnings produces incomplete outcome with honest non-reassuring copy and mandatory scope/disclaimer
+  ---
+  duration_ms: 0.061584
+  type: 'test'
+  ...
+# Subtest: 18. COMPLETE + noMatch handles NO_MATCHING_INGREDIENT and NONE_REPORTED with info tone and exact backend message
+ok 18 - 18. COMPLETE + noMatch handles NO_MATCHING_INGREDIENT and NONE_REPORTED with info tone and exact backend message
+  ---
+  duration_ms: 0.085417
+  type: 'test'
+  ...
+# Subtest: 19. warnings sort active before retired and CURRENT_KUB first, resolve nullable names/titles, and strip unsafe URLs
+ok 19 - 19. warnings sort active before retired and CURRENT_KUB first, resolve nullable names/titles, and strip unsafe URLs
+  ---
+  duration_ms: 0.083125
+  type: 'test'
+  ...
+# Subtest: 20. parseAllergyAssessmentResponse rejects unknown enums, contradictory payloads, medication.id mismatch, and malformed roots
+ok 20 - 20. parseAllergyAssessmentResponse rejects unknown enums, contradictory payloads, medication.id mismatch, and malformed roots
+  ---
+  duration_ms: 0.284083
+  type: 'test'
+  ...
+# Subtest: 21. requestLimitedAllergyAssessment maps abort, NOT_ASSESSED, 503, 403 TCKN_REQUIRED, 413/415, and 401/403/404 accurately with recovery plans
+ok 21 - 21. requestLimitedAllergyAssessment maps abort, NOT_ASSESSED, 503, 403 TCKN_REQUIRED, 413/415, and 401/403/404 accurately with recovery plans
+  ---
+  duration_ms: 1.173625
+  type: 'test'
+  ...
+# Subtest: 22. rejects COMPLETE no_match_found when checkedScope.allergyListStatus is NOT_RECORDED (parser + workflow error state)
+ok 22 - 22. rejects COMPLETE no_match_found when checkedScope.allergyListStatus is NOT_RECORDED (parser + workflow error state)
+  ---
+  duration_ms: 0.144041
+  type: 'test'
+  ...
+# Subtest: 23. rejects COMPLETE no_match_found when checkedScope.checkedComponents is empty (parser + workflow error state)
+ok 23 - 23. rejects COMPLETE no_match_found when checkedScope.checkedComponents is empty (parser + workflow error state)
+  ---
+  duration_ms: 0.109708
+  type: 'test'
+  ...
+# Subtest: 24. rejects COMPLETE no_match_found when allergyListStatus is PRESENT but checkedAllergyIngredientIds is empty (parser + workflow error state)
+ok 24 - 24. rejects COMPLETE no_match_found when allergyListStatus is PRESENT but checkedAllergyIngredientIds is empty (parser + workflow error state)
+  ---
+  duration_ms: 0.07475
+  type: 'test'
+  ...
+# Subtest: 25. rejects contradictory NO_MATCHING_INGREDIENT when checkedAllergyIngredientIds overlaps checkedComponents.ingredientId (parser + workflow error state)
+ok 25 - 25. rejects contradictory NO_MATCHING_INGREDIENT when checkedAllergyIngredientIds overlaps checkedComponents.ingredientId (parser + workflow error state)
+  ---
+  duration_ms: 0.072333
+  type: 'test'
+  ...
+# Subtest: 26. rejects contradictory NONE_REPORTED when allergyListStatus is PRESENT and checkedAllergyIngredientIds overlaps checkedComponents
+ok 26 - 26. rejects contradictory NONE_REPORTED when allergyListStatus is PRESENT and checkedAllergyIngredientIds overlaps checkedComponents
+  ---
+  duration_ms: 0.070167
+  type: 'test'
+  ...
+# Subtest: 27. rejects contradictory NONE_REPORTED when checkedAllergyIngredientIds is non-empty despite allergyListStatus NONE_REPORTED
+ok 27 - 27. rejects contradictory NONE_REPORTED when checkedAllergyIngredientIds is non-empty despite allergyListStatus NONE_REPORTED
+  ---
+  duration_ms: 0.072459
+  type: 'test'
+  ...
+# Subtest: 28. rejects contradictory NO_MATCHING_INGREDIENT when checkedScope.allergyListStatus is NONE_REPORTED
+ok 28 - 28. rejects contradictory NO_MATCHING_INGREDIENT when checkedScope.allergyListStatus is NONE_REPORTED
+  ---
+  duration_ms: 0.069708
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 181.454334

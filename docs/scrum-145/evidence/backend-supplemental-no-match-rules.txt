@@ -1,0 +1,15 @@
+SCRUM-145 supplemental execution — 2026-12-20 (UTC+03:00)
+Backend source revision: fc5a60fc45b0388b9b6c98b947b9df073d204625
+Selected tests: ActiveAllergyAssessmentHttpTest#noMatchIsScopedAndOnlyForComplete+theResponseNeverEchoesTheRequestBodyOrAnAccountId,ActiveAllergyRulesTest
+Successful rerun used a temporary offline Maven dependency cache and the existing Mockito Java agent; no application source or assertion changed.
+First attempt failed opening a Maven cache lock; second attempt encountered Mockito self-attach errors (26 rule tests passed, two HTTP tests did not execute successfully). Neither failed attempt is counted as a successful full run.
+Excerpt of successful Maven output (summary lines only):
+
+[INFO] Running com.pharmassist.backend.riskassessment.ActiveAllergyAssessmentHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.227 s -- in com.pharmassist.backend.riskassessment.ActiveAllergyAssessmentHttpTest
+[INFO] Running com.pharmassist.backend.riskassessment.ActiveAllergyRulesTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.pharmassist.backend.riskassessment.ActiveAllergyRulesTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  2.097 s
+[INFO] Finished at: 2026-12-20T01:21:56+03:00
