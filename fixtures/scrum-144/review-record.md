@@ -8,7 +8,7 @@
 - Fixture version: 1.0.0
 - Dataset version: scrum-119
 - Dataset source commit: d96cc47bb8f34c14de01fee48b8e5a5eed239338
-- Overall review status: PENDING_REVIEW
+- Overall review status: APPROVED
 
 Related files:
 
@@ -108,9 +108,9 @@ https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4
 
 | Case ID | Reviewer | Review date | Decision | Notes |
 |---|---|---|---|---|
-| TC-01 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. Document approval date unverified. |
-| TC-02 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. D-01 remains open. |
-| TC-03 | Aycan Kurt | 2026-12-15 | PENDING_REVIEW | Expected outcome confirmed. SHA-256 matched. Document approval date unverified. |
+| TC-01 | Aycan Kurt | 2026-12-19 | APPROVED | Expected outcome confirmed. SHA-256 matched. Approval-date verification completed on 2026-12-19; see Section 6.1. |
+| TC-02 | Aycan Kurt | 2026-12-19 | APPROVED | Expected outcome confirmed. SHA-256 matched. D-01 resolved by the 2026-12-19 source metadata check; see Section 6.1. |
+| TC-03 | Aycan Kurt | 2026-12-19 | APPROVED | Expected outcome confirmed. SHA-256 matched. Approval-date verification completed on 2026-12-19; see Section 6.1. |
 
 ### Decision Mapping
 
@@ -143,16 +143,39 @@ APPROVED only when all required scenarios are approved.
 
 | ID | Case ID | Finding | Required action | Status |
 |---|---|---|---|---|
-| D-01 | TC-02 | The dataset records the document approval date as 2024-12-24, while the source filename contains 25_12_2024. | Verify the recorded approval date using available document metadata and record the explanation. | OPEN |
+| D-01 | TC-02 | The dataset records the document approval date as 2024-12-24, while the source filename contains 25_12_2024. | TİTCK's official KÜB approval date field confirms 2024-12-24 for the matching document URL. The filename date is not the official approval date. See Section 6.1. | RESOLVED |
 
 The filename alone is not sufficient to establish
 the official document approval date.
 
-No additional independent review findings have been
-recorded because independent review has not yet occurred.
+The approval-date findings from the independent review were addressed in the follow-up below.
 
 The original source dataset and its review decisions
 must remain unchanged as part of this task.
+
+### 6.1. Official KÜB Approval-Date Verification
+
+- Verification date: 2026-12-19
+- Verified by: Hatice Kübra Pay (fixture author)
+- Official source: [TİTCK KÜB/KT Listesi](https://www.titck.gov.tr/kubkt)
+- Evidence field: KÜB ONAY TARİHİ
+
+| Case ID | Sample ID | Product | SCRUM-119 date | Official approval date | KÜB document | Result |
+|---|---|---|---|---|---|---|
+| TC-01 | S18 | TRAVAZOL %1+%0,1 krem | 2020-01-14 | 2020-01-14 | [TİTCK PDF](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/kub.pdf_e9bb61d4-a10b-4a36-b0cd-156abaaef41f.pdf) | VERIFIED |
+| TC-02 | S07 | AUGMENTİN 500 mg/125 mg film kaplı tablet | 2024-12-24 | 2024-12-24 | [TİTCK PDF](https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/TTCKOnaylKBAUGMENTN500_25_12_2024.pdf) | VERIFIED |
+| TC-03 | S01 | PAROL 500 mg tablet | 2020-02-11 | 2020-02-11 | [TİTCK PDF](https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/T%C4%B0TCK%20Onayl%C4%B1%20K%C3%9CB%20PAROL%20500%20MG%20TB.pdf_db56edeb-d5f3-43be-8604-4770b34cc62f.pdf) | VERIFIED |
+
+All three official listing entries were checked manually.
+Their KÜB document URLs match the SCRUM-119 source URLs.
+
+For D-01, the official listing confirms 2024-12-24 despite
+the filename containing 25_12_2024. The recorded dataset
+date is correct and has been retained.
+
+The date-verification follow-up did not modify the source dataset,
+document hashes or fixture content. Independent reviewer Aycan Kurt
+confirmed the final approval of all three scenarios on 2026-12-19.
 
 ## 7. Preliminary Technical Verification
 
@@ -253,14 +276,15 @@ Implementation compliance will be assessed under SCRUM-145.
 
 - Independent reviewer: Aycan Kurt
 - Reviewer is also the rule developer: No
-- Review date: 2026-12-15
-- Unresolved discrepancies: D-01 (OPEN)
-- Final fixture approval: PENDING_REVIEW
+- Initial review date: 2026-12-15
+- Final approval date: 2026-12-19
+- Unresolved discrepancies: None
+- Final fixture approval: APPROVED
 
 All three expected allergy assessment outcomes were independently checked against the original TİTCK KÜB documents and found correct within the defined scope.
 
 All three SHA-256 hashes matched the recorded dataset values.
 
-The recorded document approval dates could not be independently confirmed. This limitation has been documented in the PR review and linked to SCRUM-143 for follow-up.
+The approval dates could not be confirmed during the original independent review on 2026-12-15. The subsequent official TİTCK listing check on 2026-12-19 confirmed all three recorded dates, as documented in Section 6.1.
 
-The PR has been approved within the Sprint 6 scope. Full fixture verification remains pending until the outstanding source metadata issues are resolved.
+PR #11 was approved within the Sprint 6 scope. The approval-date follow-up is complete. On 2026-12-19, independent reviewer Aycan Kurt approved all three scenarios. Final approval is recorded in PR #14.
