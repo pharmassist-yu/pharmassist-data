@@ -1,0 +1,7 @@
+Original Postman repeat screenshot filesystem metadata (read-only stat, 2026-12-20).
+Times below are screenshot creation times, NOT HTTP request timestamps.
+Original desktop files; repository copies were created later.
+
+TC-01-API.png | created 2026-12-19 18:35:50 +0300 | modified 2026-12-19 18:35:50 +0300
+TC-02-API.png | created 2026-12-19 18:47:19 +0300 | modified 2026-12-19 18:47:19 +0300
+TC-03-API.png | created 2026-12-19 18:43:51 +0300 | modified 2026-12-19 18:43:51 +0300

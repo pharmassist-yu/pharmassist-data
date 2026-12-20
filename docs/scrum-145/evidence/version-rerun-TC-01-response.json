@@ -1,0 +1,84 @@
+{
+    "assessmentStatus": "INCOMPLETE",
+    "reason": null,
+    "medication": {
+        "id": "16",
+        "name": "TRAVAZOL %1+%0,1 krem",
+        "catalogStatus": "UNVERIFIED"
+    },
+    "warnings": [
+        {
+            "riskType": "ACTIVE_INGREDIENT_ALLERGY",
+            "allergyIngredientId": "25",
+            "componentIngredientId": "25",
+            "ingredientName": "Diflukortolon valerat",
+            "matchBasis": "SAME_INGREDIENT",
+            "componentVerification": "VERIFIED",
+            "allergyRetired": false,
+            "source": {
+                "sourceId": "31",
+                "documentType": "KÜB",
+                "title": "KISA ÜRÜN BİLGİSİ",
+                "url": "https://titck.gov.tr/storage/Archive/2020/kubKtAttachments/kub.pdf_e9bb61d4-a10b-4a36-b0cd-156abaaef41f.pdf",
+                "section": "KÜB 2"
+            },
+            "sourceStatus": "CURRENT_KUB",
+            "message": "Bu ürün, profilinizde alerji olarak kayıtlı bir etken maddeyi içeriyor. Bu etken madde, ürünün güncel KÜB (Kısa Ürün Bilgisi) belgesinde yer alıyor."
+        }
+    ],
+    "unavailableChecks": [
+        {
+            "code": "PRODUCT_RECORD_NOT_VERIFIED",
+            "ingredientIds": [],
+            "pairs": []
+        },
+        {
+            "code": "MOIETY_MAPPING_MISSING",
+            "ingredientIds": [],
+            "pairs": [
+                {
+                    "allergyIngredientId": "25",
+                    "componentIngredientId": "24"
+                }
+            ]
+        }
+    ],
+    "checkedScope": {
+        "datasetVersionId": "1",
+        "allergyListStatus": "PRESENT",
+        "checkedAllergyIngredientIds": [
+            "25"
+        ],
+        "checkedComponents": [
+            {
+                "ingredientId": "24",
+                "name": "İzokonazol nitrat",
+                "verification": "VERIFIED",
+                "sourceId": "31"
+            },
+            {
+                "ingredientId": "25",
+                "name": "Diflukortolon valerat",
+                "verification": "VERIFIED",
+                "sourceId": "31"
+            }
+        ],
+        "matchBasis": [
+            "SAME_INGREDIENT"
+        ],
+        "notChecked": [
+            "EXCIPIENTS",
+            "INTERACTIONS",
+            "EQUIVALENTS",
+            "DOSE",
+            "CROSS_REACTIVITY"
+        ]
+    },
+    "noMatch": null,
+    "notice": {
+        "code": "INFORMATIONAL_USE_ONLY",
+        "version": "draft-1",
+        "approved": false,
+        "text": "Bu sonuç yalnızca bilgilendirme amaçlıdır ve hekim ya da eczacı değerlendirmesinin veya tıbbi kararın yerine geçmez. Kontrol yalnızca profilinizde kayıtlı etken madde alerjilerini bu ürünün katalogdaki etken maddeleriyle karşılaştırır. Yardımcı maddeler, ilaç etkileşimleri, çapraz reaksiyonlar ve doz değerlendirilmez. Uyarı çıkmaması ürünün sizin için güvenli olduğu anlamına gelmez. İlacı kullanmadan, bırakmadan veya değiştirmeden önce hekiminize ya da eczacınıza danışın. Nefes darlığı, yüzde şişlik veya yaygın döküntü gibi belirtilerde hemen 112'yi arayın."
+    }
+}
