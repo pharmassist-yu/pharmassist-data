@@ -1,6 +1,6 @@
 # SCRUM-145 — Drug-allergy warning and uncertainty acceptance test
 
-**Plan:** S6-19 | **Tester:** Hatice Kübra Pay | **Primary API and UI test date:** 2026-12-19; supplemental API-rule regression and local UI execution 2026-12-20 (UTC+03:00)
+**Plan:** S6-19 | **Tester:** Hatice Kübra Pay | **Primary API and UI test date:** 2026-12-19; supplemental API-rule regression, local UI execution and staging version-provenance rerun 2026-12-20 (UTC+03:00)
 
 **Overall status: EXECUTED — scoped API and UI results available; independent review and open follow-ups pending.**
 
@@ -23,12 +23,12 @@ No production use, statistical precision/recall, clinical safety guarantee or fu
 | Item | Value |
 | --- | --- |
 | Staging API | https://pharmassist-backend-staging.onrender.com |
-| Backend revision | [fc5a60fc45b0388b9b6c98b947b9df073d204625](https://github.com/pharmassist-yu/pharmassist-backend/commit/fc5a60fc45b0388b9b6c98b947b9df073d204625), as reported by SCRUM-128's 2026-12-18 release evidence. The API did not independently attest a build SHA during this run. |
+| Staging backend revision | Historical runs: unverified. 2026-12-20 rerun: a25374debb80e31d54f2146b3fc4dd0d8a00ac6f shown live in the pre-run Render evidence; see attribution limits below. |
 | Staging schema | V9 according to the SCRUM-128 release record; no migrations or schema changes were performed in this task. |
 | Catalog | Dataset version ID 1 in each assessment response; product IDs resolved by live search and aligned with the audited SCRUM-119 sample (SCRUM-143). |
 | Manual client | Postman Desktop on macOS, native authentication transport |
 | Profile | Dedicated synthetic patient A (staging account ID 2); reused sequentially to reproduce the allergy-relevant conditions of PATIENT-001/002/003. No real patient data used in these SCRUM-145 tests. |
-| Local technical tests | Temporary Git archive of the same backend revision; Homebrew OpenJDK 21.0.13.1, Maven wrapper, HTTP test doubles and disposable Docker MySQL 8.4.13 for the integration test. |
+| Local technical tests | Temporary Git archive of fc5a60fc45b0388b9b6c98b947b9df073d204625 (independently pinned local revision); Homebrew OpenJDK 21.0.13.1, Maven wrapper, HTTP test doubles and disposable Docker MySQL 8.4.13 for the integration test. |
 
 Preconditions: staging health returned HTTP 200 and UP; the tester registered a new synthetic patient, logged in, registered a project-provided synthetic test identifier and read the empty profile. Only the dedicated test account's allergy list was modified. No passwords, session tokens or TCKN values are included in the evidence. A session expiry was handled by logging in again.
 
@@ -49,6 +49,43 @@ Body: `{"medicationId":"<id>","confirmed":true}`. The original execution order w
 **Fixture adaptation/limitation:** the approved fixtures specify ages 30, 35 and 40 respectively; these were not entered. Demographic fields and medication/condition history remained unrecorded. The tested endpoint is limited to active-ingredient allergy matching; age and clinical-risk checks are not evaluated by this endpoint. Only allergy-relevant fixture conditions were reproduced, not the complete distinct patient fixtures. The UI profile state is recorded separately in section 5.
 
 **Evidence provenance:** the three JSON files are formatted transcriptions of the original response bodies pasted into the test session on 2026-12-19; they are not byte-for-byte Postman exports. The accompanying screenshots are from the later repeat runs and independently show HTTP 200 and the principal result fields. Do not treat screenshot timings as original-run timings or the small sample as a performance benchmark.
+
+### Staging deployment provenance — PR #15 review follow-up (2026-12-20)
+
+The backend owner supplied a [Render Events screenshot](evidence/staging-render-deploy-history.png) for the staging service and confirmed its displayed timezone as Türkiye time (UTC+03:00). The full commit SHAs were resolved against the backend Git repository. Render records deployment events to minute precision in this screenshot; the live event, not the deployment-start event, defines the observed transition.
+
+| Event | Türkiye time (UTC+03:00) | UTC | Full commit SHA |
+| --- | --- | --- | --- |
+| Previous deployment live | 2026-12-18 22:30 | 2026-12-18 19:30 | [fc5a60fc45b0388b9b6c98b947b9df073d204625](https://github.com/pharmassist-yu/pharmassist-backend/commit/fc5a60fc45b0388b9b6c98b947b9df073d204625) |
+| New deployment started | 2026-12-19 18:01 | 2026-12-19 15:01 | [a25374debb80e31d54f2146b3fc4dd0d8a00ac6f](https://github.com/pharmassist-yu/pharmassist-backend/commit/a25374debb80e31d54f2146b3fc4dd0d8a00ac6f) |
+| New deployment live | 2026-12-19 18:04 | 2026-12-19 15:04 | [a25374debb80e31d54f2146b3fc4dd0d8a00ac6f](https://github.com/pharmassist-yu/pharmassist-backend/commit/a25374debb80e31d54f2146b3fc4dd0d8a00ac6f) |
+
+The supplied screenshot shows a25374d as live when captured. The SCRUM-148 entry at 2026-12-19 16:24 UTC corroborates the later deployment, not the precise version of every earlier API request. Individual Render deployment permalinks were not supplied; the screenshot and Git commit links above are the available evidence.
+
+| Historical run | Date and time evidence | Version attribution |
+| --- | --- | --- |
+| Original Postman run (TC-02, TC-03, TC-01) | 2026-12-19; individual request sending times unavailable. Postman History displays the date grouping but not exact timestamps. | **Unverified** — cannot assign fc5a60f or a25374d to the original requests or rule out overlap with the deployment transition. |
+| Screenshot repeat, TC-01 | 2026-12-19 18:35:50 UTC+03:00 / 15:35:50 UTC | Screenshot creation falls during a25374d deployment; exact request time and revision **unverified**. |
+| Screenshot repeat, TC-03 | 2026-12-19 18:43:51 UTC+03:00 / 15:43:51 UTC | Screenshot creation falls during a25374d deployment; exact request time and revision **unverified**. |
+| Screenshot repeat, TC-02 | 2026-12-19 18:47:19 UTC+03:00 / 15:47:19 UTC | Screenshot creation falls during a25374d deployment; exact request time and revision **unverified**. |
+
+The repeat times are from original screenshot filesystem creation metadata (not the later repository copy times or HTTP request timestamps). See [capture timestamp transcription](evidence/staging-screenshot-capture-times.txt). Postman History still shows the assessment entries and response status metadata, but its displayed history does not expose request timestamps; the historical response is marked “Response not stored”. A read-only inspection did not reliably recover per-request sending timestamps from the local Postman records. No credentials or raw application storage were retained as evidence. No historical assessment can therefore be assigned to the 18:04 transition minute or a specific commit with the required certainty. The historical functional observations below remain valid as observations, not version-attested executions. To address the review request, all three staging API cases were rerun on 2026-12-20.
+
+#### Version-provenance rerun — 2026-12-20
+
+Before rerunning, the backend owner's Render screenshot showed **a25374debb80e31d54f2146b3fc4dd0d8a00ac6f** live on the staging service. The screenshot was captured at 13:11:55 Türkiye time (10:11:55 UTC). This is pre-run deployment evidence, not a per-response build identifier. No post-run Render Events capture or independent confirmation that deployment remained unchanged throughout the run is available yet. The commit attribution below is based on the pre-run evidence, subject to that limitation.
+
+The same dedicated synthetic staging account and allergy-relevant conditions were used. Login succeeded; a profile read confirmed unrecorded demographics, conditions and medication history and active-allergy status NOT_RECORDED (version 4, empty items). The order was TC-02, TC-03, TC-01. After TC-02, the sole Amoksisilin allergy (ingredient 9, list version 5) was created; after TC-03, it was updated to Diflukortolon valerat (ingredient 25, list version 6). Each request used the assessment endpoint above with confirmed=true. No shared catalog or deployment configuration was changed.
+
+The timestamps below are the actual HTTP response Date headers shown in Postman (GMT/UTC), not screenshot capture times or exact request-send times. All response dates are 2026-12-20. Türkiye time is UTC+03:00.
+
+| Case | Synthetic profile / product ID | HTTP response time (UTC) | Türkiye time (UTC+03:00) | HTTP | Observed result | Evidence | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-02 — AUGMENTİN | NOT_RECORDED, v4; 6 | 10:29:53 | 13:29:53 | 200 | INCOMPLETE; warnings empty; ALLERGY_LIST_NOT_RECORDED and PRODUCT_RECORD_NOT_VERIFIED; noMatch null | [Headers](evidence/version-rerun-TC-02-headers.png), [response](evidence/version-rerun-TC-02-response.json) | PASS |
+| TC-03 — PAROL | PRESENT, ID 9, v5; 1 | 10:34:06 | 13:34:06 | 200 | INCOMPLETE; warnings empty; PRODUCT_RECORD_NOT_VERIFIED and MOIETY_MAPPING_MISSING; noMatch null | [Headers](evidence/version-rerun-TC-03-headers.png), [response](evidence/version-rerun-TC-03-response.json) | PASS (approved adaptation) |
+| TC-01 — TRAVAZOL | PRESENT, ID 25, v6; 16 | 10:37:38 | 13:37:38 | 200 | INCOMPLETE; one ACTIVE_INGREDIENT_ALLERGY warning for ID 25; SAME_INGREDIENT, CURRENT_KUB (source 31); PRODUCT_RECORD_NOT_VERIFIED and MOIETY_MAPPING_MISSING; noMatch null | [Headers](evidence/version-rerun-TC-01-headers.png), [response](evidence/version-rerun-TC-01-response.json) | PASS |
+
+Each row is attributed to the same pre-run observed commit linked above, pending confirmation that no intervening deployment occurred. The new response JSON files are formatted transcriptions of the actual rerun bodies supplied by the tester, not independently exported raw HTTP payloads. All three matched the previously recorded JSON contents field for field; separate files retain the distinction between executions. The header screenshots show the response date and HTTP status alongside the request product ID. Login credentials, authentication/session values, TCKN and personal profile identifiers are excluded from the new evidence. The historical request timestamps and exact historical deployed revisions remain unverified; the rerun does not retroactively establish them.
 
 ## 3. Staging API — case results
 
@@ -94,7 +131,7 @@ All three original assessment bodies contained `notice.code: INFORMATIONAL_USE_O
 
 ## 4. Missing current KÜB source — supplemental technical evidence
 
-The three staging products have existing KÜB references. A missing-source condition was therefore tested using two existing SCRUM-134 regression methods at the recorded backend revision, executed locally by the tester, without modifying the shared catalog.
+The three staging products have existing KÜB references. A missing-source condition was therefore tested using two existing SCRUM-134 regression methods at the pinned local backend revision fc5a60f, executed locally by the tester, without modifying the shared catalog.
 
 | Test | Expected assertions | Observed test result |
 | --- | --- | --- |
@@ -186,16 +223,17 @@ UI screenshots were captured by the tester; the supplied WebP screenshots were c
 
 | Finding | Requirement / impact | Follow-up / retest |
 | --- | --- | --- |
-| F-01: Backend automated reference snapshot at the tested revision fc5a60f pins pre-approval package c37a1ec (PENDING_REVIEW), while approved data revision is d90f94a (APPROVED). | NFR-2.4 / §11.4 traceability; test maintenance, not a demonstrated runtime failure. | Backend owner to update pinned fixture/provenance and assertions; rerun reference tests after update. OPEN; follow-up issue/owner confirmation pending. |
+| F-01: Backend automated reference snapshot at the tested local revision fc5a60f pins pre-approval package c37a1ec (PENDING_REVIEW), while approved data revision is d90f94a (APPROVED). | NFR-2.4 / §11.4 traceability; test maintenance, not a demonstrated runtime failure. | Backend owner to update pinned fixture/provenance and assertions; rerun reference tests after update. OPEN; follow-up issue/owner confirmation pending. |
 | F-02: Disclaimer is draft-1, approved=false. | FR-3.9; text must not be represented as approved. | UI rendering verified. SCRUM-134 records text approval as a separate, non-blocking follow-up for its notice-presence criterion. Team approval/version update remains open; rerun affected tests after any change. |
 | F-03: Clinical limitations for pregnancy/lactation and contraindications are not explicit in checkedScope.notChecked. | FR-3.7 / FR-3.9; active-ingredient endpoint does not assess them. | UI expressly limits evaluation to active ingredients and lists five excluded areas, but does not individually name pregnancy/lactation or contraindications. Clarify owner/contract and retest any change. OPEN. |
 | F-04: Separate patient accounts, full clinical fixtures, live COMPLETE noMatch response and TRAVAZOL external source-link navigation not exercised. | FR-3.1 / FR-3.6–3.9; coverage limitation, not a demonstrated defect. | Local UI ages and allergy states reproduced sequentially; missing-source UI executed and restored; synthetic COMPLETE outcome covered by backend HTTP and client tests. AUGMENTİN source navigation verified; TRAVAZOL navigation not independently exercised. Discuss remaining distinct-account, live COMPLETE and TRAVAZOL source-navigation coverage with reviewer. OPEN. |
 | F-05: TC-03's logical NO_MATCH differs from current API INCOMPLETE by design, as independently agreed in SCRUM-134 decisions 9 and 12. | FR-3.8; approved adaptation rather than runtime defect. | Reference the written SCRUM-134 decision; ensure the SCRUM-144 traceability record/Jira comment includes it if required by reviewer. UI did not show completed no-match; traceability follow-up remains. |
+| F-06: Historical staging request timestamps and exact backend revisions unverified. | PR #15 review; version traceability. | All three staging API cases rerun on 2026-12-20 and passed; HTTP response timestamps, statuses and bodies retained. Pre-run Render evidence shows a25374d live; confirmation of unchanged deployment through the rerun remains pending. Historical attribution remains unverified. |
 
 No missed known warning was observed in the executed tests. No critical-warning defect or functional fix was raised during these scoped API and UI runs. Findings above are recorded here; no separate Jira defect has been created and no retest of a fix has been performed. Link any actual discrepancy to its requirement and defect issue, record the corrected revision and rerun the affected cases. A missed critical warning blocks acceptance of the affected flow.
 
 ## 7. Current conclusion
 
-Three main staging API cases, three local web UI cases, the isolated missing-source UI variant the manual visible confirmation/rejection check, and the supplemental multiple-allergy, explicitly empty allergy-list and AUGMENTİN source-navigation checks passed their scoped comparisons. Both targeted backend tests, all 28 supplemental backend tests and all 28 existing client regression tests passed. No missed known warning or false safety assurance was observed in these tested conditions. The approved fixture and source dataset were not modified; the isolated missing-source change was restored. **Ready for independent review, not a claim of full clinical coverage or final acceptance.** The open findings and coverage limits above require disposition before marking SCRUM-145 Done.
+Three main staging API cases, three local web UI cases, the isolated missing-source UI variant, the manual visible confirmation/rejection check, and the supplemental multiple-allergy, explicitly empty allergy-list and AUGMENTİN source-navigation checks passed their scoped comparisons. Both targeted backend tests, all 28 supplemental backend tests and all 28 existing client regression tests passed. No missed known warning or false safety assurance was observed in these tested conditions. The approved fixture and source dataset were not modified; the isolated missing-source change was restored. **All three staging API rerun cases passed on 2026-12-20; pre-run deployment evidence and HTTP timestamps are documented in section 2. Historical revision attribution remains unverified; post-run deployment continuity and independent review remain pending. Not a claim of full clinical coverage or final acceptance.** The open findings and coverage limits above require disposition before marking SCRUM-145 Done.
 
 Related Jira: [SCRUM-145](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-145), [SCRUM-139](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-139), [SCRUM-144](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-144), [SCRUM-134](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-134), [SCRUM-143](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-143), [SCRUM-128](https://stu-team-mnqnew35.atlassian.net/browse/SCRUM-128).
